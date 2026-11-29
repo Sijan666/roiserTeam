@@ -12,8 +12,16 @@ import { useCart } from "../hooks/useCart";
 import { useWishlist } from "../hooks/useWishlist";
 import { useCatalog } from "../hooks/useCatalog";
 import { useCurrency } from "../hooks/useCurrency";
+import VirtualTryOnModal from "../components/VirtualTryOnModal";
 
-import { FaHeart, FaRegHeart, FaShippingFast, FaUndoAlt, FaShieldAlt } from "react-icons/fa";
+import {
+  FaCamera,
+  FaHeart,
+  FaRegHeart,
+  FaShippingFast,
+  FaUndoAlt,
+  FaShieldAlt,
+} from "react-icons/fa";
 import { HiOutlineShoppingBag } from "react-icons/hi";
 import { IoIosArrowForward } from "react-icons/io";
 
@@ -34,6 +42,7 @@ const ProductDetails = () => {
   const [userSelectedColor, setUserSelectedColor] = useState(null);
   const [quantity, setQuantity] = useState(1);
   const [activeTab, setActiveTab] = useState("description"); // 'description' | 'additional' | 'reviews'
+  const [isTryOnOpen, setIsTryOnOpen] = useState(false);
 
   // Reset component state when navigating between products
   useEffect(() => {
@@ -46,6 +55,7 @@ const ProductDetails = () => {
     setUserSelectedColor(null);
     setQuantity(1);
     setActiveTab("description");
+    setIsTryOnOpen(false);
   }, [lenis, slug]);
 
   const activeImage = userSelectedImage || product?.image;
@@ -79,6 +89,13 @@ const ProductDetails = () => {
 
   const inWishlist = isInWishlist(product.id);
   const isOutOfStock = !product.inStock || (product.stockCount !== undefined && product.stockCount <= 0);
+  const isTryOnAvailable = [
+    "mens-shirts",
+    "tops",
+    "womens-dresses",
+    "mens-watches",
+    "womens-watches",
+  ].includes(product.category);
 
   const handleAddToCart = () => {
     if (isOutOfStock) return;
@@ -99,6 +116,16 @@ const ProductDetails = () => {
   return (
     <>
       <ProductSeo product={product} />
+      <VirtualTryOnModal
+        isOpen={isTryOnOpen}
+        onClose={() => setIsTryOnOpen(false)}
+        dressImageUrl={activeImage || product.image}
+        productType={
+          ["mens-watches", "womens-watches"].includes(product.category)
+            ? "watch"
+            : "garment"
+        }
+      />
 
       {/* Breadcrumb Header */}
       <div className="bg-[#F5F5F3] py-8 md:py-12 border-b border-gray-200">
@@ -176,6 +203,16 @@ const ProductDetails = () => {
                     : "object-cover"
                 }`}
               />
+              {isTryOnAvailable && (
+                <button
+                  type="button"
+                  onClick={() => setIsTryOnOpen(true)}
+                  className="absolute bottom-4 right-4 z-10 inline-flex items-center gap-2 rounded-md bg-white/95 px-4 py-2.5 text-sm font-semibold text-[#1A1A1A] shadow-md transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E53E3E]"
+                >
+                  <FaCamera aria-hidden="true" />
+                  Try it on
+                </button>
+              )}
             </div>
           </div>
 
