@@ -62,10 +62,10 @@ function App() {
       root
       autoRaf={!isMobileViewport}
       options={{
-        lerp: 0.1,
+        lerp: 0.12,
         smoothWheel: !isMobileViewport,
         syncTouch: false,
-        wheelMultiplier: 0.9,
+        wheelMultiplier: 1.2,
       }}
     >
       <ScrollToTop />
