@@ -13,14 +13,18 @@ import {
 import { useCatalog } from "../../hooks/useCatalog";
 import { useCurrency } from "../../hooks/useCurrency";
 import { exportToCSV, parseCSVText } from "../../utils/csvHelper";
+import { getProductStock } from "../../utils/productHelpers";
 
 export const AdminProducts = () => {
   const { products, addProduct, updateProduct, deleteProduct, categories } = useCatalog();
   const { formatPrice } = useCurrency();
 
   const [search, setSearch] = useState("");
+  const [visibleCount, setVisibleCount] = useState(40);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState(null);
+
+  const realCategories = categories.filter((c) => c.slug !== "all");
 
   // Bulk Upload State
   const [isBulkModalOpen, setIsBulkModalOpen] = useState(false);
@@ -44,7 +48,7 @@ export const AdminProducts = () => {
     setFormData({
       title: "",
       price: "",
-      category: categories[0]?.slug || "womens-dresses",
+      category: realCategories[0]?.slug || "womens-dresses",
       department: "Fashion",
       stockCount: 20,
       image:
@@ -61,7 +65,7 @@ export const AdminProducts = () => {
       price: product.price,
       category: product.category,
       department: product.department || "Fashion",
-      stockCount: product.stockCount !== undefined ? product.stockCount : 10,
+      stockCount: getProductStock(product),
       image: product.image || "",
       description: product.description || "",
     });
@@ -304,8 +308,8 @@ export const AdminProducts = () => {
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-50">
-              {filtered.slice(0, 40).map((product) => {
-                const stock = product.stockCount !== undefined ? product.stockCount : 15;
+              {filtered.slice(0, visibleCount).map((product) => {
+                const stock = getProductStock(product);
                 return (
                   <tr key={product.id} className="hover:bg-gray-50">
                     <td className="py-3">
@@ -362,6 +366,17 @@ export const AdminProducts = () => {
             </tbody>
           </table>
         </div>
+        {filtered.length > visibleCount && (
+          <div className="mt-4 flex justify-center border-t border-gray-100 pt-4">
+            <button
+              type="button"
+              onClick={() => setVisibleCount((prev) => prev + 40)}
+              className="rounded-lg border border-gray-200 px-4 py-2 text-xs font-semibold text-gray-700 hover:bg-gray-50"
+            >
+              Load More ({filtered.length - visibleCount} remaining)
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Single Product Add / Edit Modal */}
@@ -427,7 +442,7 @@ export const AdminProducts = () => {
                     onChange={(e) => setFormData({ ...formData, category: e.target.value })}
                     className="mt-1 w-full rounded border border-gray-300 p-2.5 outline-none focus:border-[#E53E3E]"
                   >
-                    {categories.map((c) => (
+                    {realCategories.map((c) => (
                       <option key={c.id} value={c.slug}>
                         {c.name}
                       </option>

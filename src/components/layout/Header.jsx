@@ -10,7 +10,8 @@ import { useCart } from "../../hooks/useCart";
 import { useCatalog } from "../../hooks/useCatalog";
 import { useCurrency } from "../../hooks/useCurrency";
 import { useWishlist } from "../../hooks/useWishlist";
-import { useBanners } from "../../context/BannerContext";
+import { useBanners } from "../../hooks/useBanners";
+import { matchesCategoryFilter } from "../../utils/categories";
 import { SearchDropdown } from "./SearchDropdown";
 import logo from "../../assets/logo.png";
 
@@ -103,10 +104,7 @@ const Header = () => {
     if (!trimmed) return { filteredSuggestions: [], totalMatches: 0 };
 
     const matches = (products || []).filter((product) => {
-      const matchCategory =
-        selectedCategory === "all" ||
-        product.category === selectedCategory ||
-        product.department?.toLowerCase() === selectedCategory.toLowerCase();
+      const matchCategory = matchesCategoryFilter(product, selectedCategory);
 
       const matchText =
         product.title?.toLowerCase().includes(trimmed) ||

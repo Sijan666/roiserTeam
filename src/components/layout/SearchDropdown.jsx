@@ -36,9 +36,12 @@ export const SearchDropdown = ({
           <ul className="divide-y divide-gray-50">
             {results.map((product) => {
               const imageSrc =
+                product.image ||
+                product.gallery?.[0] ||
                 product.thumbnail ||
                 product.images?.[0] ||
                 "https://placehold.co/80x80/f3f4f6/9ca3af?text=Product";
+              const stockCount = product.stockCount ?? product.stock;
 
               const targetUrl = product.slug ? `/product/${product.slug}` : `/product/${product.id}`;
 
@@ -71,9 +74,9 @@ export const SearchDropdown = ({
                             <span className="capitalize text-gray-500">{product.category}</span>
                           </>
                         )}
-                        {product.stock <= 5 && product.stock > 0 && (
+                        {stockCount !== undefined && stockCount <= 5 && stockCount > 0 && (
                           <span className="rounded bg-amber-50 px-1 text-[10px] font-medium text-amber-600">
-                            Only {product.stock} left
+                            Only {stockCount} left
                           </span>
                         )}
                       </div>
