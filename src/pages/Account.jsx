@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import Container from "../components/common/Container";
@@ -6,11 +6,22 @@ import Button from "../components/common/Button";
 import { useAuth } from "../hooks/useAuth";
 import { storage } from "../utils/storage";
 import { useCurrency } from "../hooks/useCurrency";
-import { FiUser, FiPackage, FiShoppingBag, FiArrowRight } from "react-icons/fi";
+import { OrderTrackingModal } from "../components/common/OrderTrackingModal";
+import {
+  getOrderId,
+  getOrderStatus,
+  getOrderStatusBadgeClass,
+  getOrderTotal,
+  getOrderPaymentMethod,
+  getOrderCarrier,
+  getOrderTrackingNumber,
+} from "../utils/orderHelpers";
+import { FiUser, FiPackage, FiShoppingBag, FiArrowRight, FiTruck } from "react-icons/fi";
 
 const Account = () => {
   const { user, logout, isAdmin } = useAuth();
   const { formatPrice: formatCurrency } = useCurrency();
+  const [activeTrackingOrder, setActiveTrackingOrder] = useState(null);
 
   const userOrders = useMemo(() => {
     const allOrders = storage.get("roiser_orders", []);
@@ -133,24 +144,43 @@ const Account = () => {
               </div>
             ) : (
               <div className="space-y-4">
-                {userOrders.map((order) => (
+                {userOrders.map((order) => {
+                  const id = getOrderId(order);
+                  const status = getOrderStatus(order);
+                  const carrier = getOrderCarrier(order);
+                  const trackingNumber = getOrderTrackingNumber(order);
+
+                  return (
                   <div
-                    key={order.orderId}
+                    key={id}
                     className="bg-white border border-gray-200 rounded-lg p-5 shadow-xs space-y-4 hover:shadow-md transition-shadow"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-gray-100 text-xs">
                       <div>
                         <span className="text-[#74787C]">Order ID: </span>
-                        <strong className="text-[#1A1A1A] font-bold">#{order.orderId}</strong>
+                        <strong className="text-[#1A1A1A] font-bold">#{id}</strong>
+                        {trackingNumber && (
+                          <div className="mt-1">
+                            <span
+                              onClick={() => setActiveTrackingOrder(order)}
+                              className="inline-flex items-center gap-1 rounded bg-blue-50 px-2 py-0.5 text-[10px] font-bold text-blue-700 font-mono hover:bg-blue-100 cursor-pointer border border-blue-200/60"
+                            >
+                              <FiTruck className="text-xs shrink-0" />
+                              <span>{carrier ? `${carrier}: ` : "Tracking: "}{trackingNumber}</span>
+                            </span>
+                          </div>
+                        )}
                       </div>
                       <div className="text-[#74787C]">
                         {new Date(order.createdAt).toLocaleDateString()} &bull;{" "}
                         <span className="capitalize font-semibold text-[#1A1A1A]">
-                          {order.summary?.paymentMethod?.toUpperCase()}
+                          {getOrderPaymentMethod(order).toUpperCase()}
                         </span>
                       </div>
-                      <span className="bg-emerald-50 text-emerald-700 font-bold px-2.5 py-0.5 rounded text-[11px] uppercase">
-                        Confirmed
+                      <span
+                        className={`font-bold px-2.5 py-0.5 rounded text-[11px] uppercase border ${getOrderStatusBadgeClass(status)}`}
+                      >
+                        {status}
                       </span>
                     </div>
 
@@ -182,22 +212,41 @@ const Account = () => {
                       <div className="text-xs">
                         <span className="text-[#74787C]">Order Total: </span>
                         <strong className="text-base text-[#E53E3E] font-bold">
-                          {formatCurrency(order.summary?.total)}
+                          {formatCurrency(getOrderTotal(order))}
                         </strong>
                       </div>
-                      <Link to={`/order-success/${order.orderId}`}>
-                        <Button variant="outlineDark" size="sm">
-                          View Receipt &rarr;
-                        </Button>
-                      </Link>
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setActiveTrackingOrder(order)}
+                          className="inline-flex items-center gap-1.5 rounded border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700 hover:bg-blue-100 transition cursor-pointer"
+                        >
+                          <FiTruck className="text-xs" />
+                          <span>Track Order</span>
+                        </button>
+                        <Link to={`/order-success/${id}`}>
+                          <Button variant="outlineDark" size="sm">
+                            View Receipt &rarr;
+                          </Button>
+                        </Link>
+                      </div>
                     </div>
                   </div>
-                ))}
+                  );
+                })}
               </div>
             )}
           </div>
         </div>
       </Container>
+
+      {/* Customer Order Tracking Modal */}
+      {activeTrackingOrder && (
+        <OrderTrackingModal
+          order={activeTrackingOrder}
+          onClose={() => setActiveTrackingOrder(null)}
+        />
+      )}
     </>
   );
 };
