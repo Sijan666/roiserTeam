@@ -6,11 +6,13 @@ import { Popover, PopoverButton, PopoverPanel } from "@headlessui/react";
 import { useWishlist } from "../../hooks/useWishlist";
 import { useAuth } from "../../hooks/useAuth";
 import { useCurrency } from "../../hooks/useCurrency";
+import { useBanners } from "../../context/BannerContext";
 
 const HeaderTop = () => {
   const { wishlistCount } = useWishlist();
-  const { user, isAuthenticated, logout } = useAuth();
+  const { user, isAuthenticated, isAdmin, logout } = useAuth();
   const { currency, setCurrency, currencies } = useCurrency();
+  const { banners } = useBanners();
   const navigate = useNavigate();
 
   const handleLogout = () => {
@@ -53,6 +55,18 @@ const HeaderTop = () => {
                     >
                       My Dashboard & Orders
                     </PopoverButton>
+                    {isAdmin && (
+                      <PopoverButton
+                        as={Link}
+                        to="/admin"
+                        className="px-3 py-2 hover:bg-red-50 rounded transition-colors text-[#E53E3E] font-semibold flex items-center justify-between"
+                      >
+                        <span>Admin Dashboard</span>
+                        <span className="rounded bg-red-100 px-1.5 py-0.2 text-[10px] uppercase font-bold text-[#E53E3E]">
+                          Admin
+                        </span>
+                      </PopoverButton>
+                    )}
                     <PopoverButton
                       as={Link}
                       to="/wishlist"
@@ -120,7 +134,7 @@ const HeaderTop = () => {
           {/* Center Promo */}
           <div>
             <p className="font-normal text-white/90">
-              Free worldwide shipping on all orders over $150
+              {banners.announcement?.text || "Free worldwide shipping on all orders over $150"}
             </p>
           </div>
 

@@ -9,7 +9,7 @@ import { useCurrency } from "../hooks/useCurrency";
 import { FiUser, FiPackage, FiShoppingBag, FiArrowRight } from "react-icons/fi";
 
 const Account = () => {
-  const { user, logout } = useAuth();
+  const { user, logout, isAdmin } = useAuth();
   const { formatPrice: formatCurrency } = useCurrency();
 
   const userOrders = useMemo(() => {
@@ -40,13 +40,23 @@ const Account = () => {
                 Manage your profile, order receipts, and member activity
               </p>
             </div>
-            <button
-              type="button"
-              onClick={logout}
-              className="text-xs font-bold text-[#E53E3E] hover:underline cursor-pointer border border-[#E53E3E] px-4 py-2 rounded"
-            >
-              Sign Out
-            </button>
+            <div className="flex items-center gap-3">
+              {isAdmin && (
+                <Link
+                  to="/admin"
+                  className="text-xs font-bold bg-[#E53E3E] text-white px-4 py-2 rounded shadow-sm hover:bg-[#C93232] transition"
+                >
+                  Admin Control Panel
+                </Link>
+              )}
+              <button
+                type="button"
+                onClick={logout}
+                className="text-xs font-bold text-[#E53E3E] hover:underline cursor-pointer border border-[#E53E3E] px-4 py-2 rounded"
+              >
+                Sign Out
+              </button>
+            </div>
           </div>
         </Container>
       </div>

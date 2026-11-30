@@ -24,11 +24,14 @@ const hashPassword = async (password, salt) => {
   return Array.from(new Uint8Array(hash), (byte) => byte.toString(16).padStart(2, "0")).join("");
 };
 
-const toSessionUser = ({ id, name, email, joinedDate }) => ({
+export const ADMIN_EMAIL = "majharulislamsijan.dev@gmail.com";
+
+const toSessionUser = ({ id, name, email, role = "customer", joinedDate }) => ({
   id,
   name,
   email,
-  role: "customer",
+  role: email.toLowerCase() === ADMIN_EMAIL.toLowerCase() ? "admin" : role,
+  isAdmin: email.toLowerCase() === ADMIN_EMAIL.toLowerCase(),
   joinedDate,
 });
 
@@ -90,8 +93,19 @@ export const AuthProvider = ({ children }) => {
     setUser(null);
   };
 
+  const isAdmin = user?.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase();
+
   return (
-    <AuthContext.Provider value={{ user, isAuthenticated: !!user, login, signup, logout }}>
+    <AuthContext.Provider
+      value={{
+        user,
+        isAuthenticated: !!user,
+        isAdmin,
+        login,
+        signup,
+        logout,
+      }}
+    >
       {children}
     </AuthContext.Provider>
   );
