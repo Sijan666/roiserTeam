@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Transition } from "@headlessui/react";
 import { BiShoppingBag } from "react-icons/bi";
@@ -10,6 +10,8 @@ import { useCart } from "../../hooks/useCart";
 import { useCatalog } from "../../hooks/useCatalog";
 import { useCurrency } from "../../hooks/useCurrency";
 import { useWishlist } from "../../hooks/useWishlist";
+import { useBanners } from "../../context/BannerContext";
+import { SearchDropdown } from "./SearchDropdown";
 import logo from "../../assets/logo.png";
 
 const navLinks = [
@@ -60,13 +62,18 @@ const Header = () => {
   const location = useLocation();
   const { cartCount, cartSubtotal, openCart } = useCart();
   const { wishlistCount } = useWishlist();
-  const { categories } = useCatalog();
+  const { categories, products, loading: catalogLoading } = useCatalog();
   const { currency, setCurrency, currencies, formatPrice } = useCurrency();
+  const { banners } = useBanners();
   const activeCategory = new URLSearchParams(location.search).get("category");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState(activeCategory || "all");
   const [isCategoryOpen, setIsCategoryOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [showSearchDropdown, setShowSearchDropdown] = useState(false);
+  const desktopSearchRef = useRef(null);
+  const mobileSearchRef = useRef(null);
+
   const selectedCategoryName =
     categories.find((category) => category.slug === selectedCategory)?.name || "All";
 
@@ -74,14 +81,67 @@ const Header = () => {
     setSelectedCategory(activeCategory || "all");
   }, [activeCategory]);
 
+  // Click outside listener for search suggestions
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (
+        desktopSearchRef.current &&
+        !desktopSearchRef.current.contains(e.target) &&
+        mobileSearchRef.current &&
+        !mobileSearchRef.current.contains(e.target)
+      ) {
+        setShowSearchDropdown(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  // Filter products for instant live search
+  const { filteredSuggestions, totalMatches } = useMemo(() => {
+    const trimmed = searchQuery.trim().toLowerCase();
+    if (!trimmed) return { filteredSuggestions: [], totalMatches: 0 };
+
+    const matches = (products || []).filter((product) => {
+      const matchCategory =
+        selectedCategory === "all" ||
+        product.category === selectedCategory ||
+        product.department?.toLowerCase() === selectedCategory.toLowerCase();
+
+      const matchText =
+        product.title?.toLowerCase().includes(trimmed) ||
+        product.category?.toLowerCase().includes(trimmed) ||
+        product.brand?.toLowerCase().includes(trimmed) ||
+        (product.tags && product.tags.some((t) => t.toLowerCase().includes(trimmed)));
+
+      return matchCategory && matchText;
+    });
+
+    return {
+      filteredSuggestions: matches.slice(0, 6),
+      totalMatches: matches.length,
+    };
+  }, [products, searchQuery, selectedCategory]);
+
   const handleSearchSubmit = (event) => {
-    event.preventDefault();
+    if (event) event.preventDefault();
+    setShowSearchDropdown(false);
     const params = new URLSearchParams();
     if (searchQuery.trim()) params.set("search", searchQuery.trim());
     if (selectedCategory !== "all") params.set("category", selectedCategory);
     setIsMobileMenuOpen(false);
     const query = params.toString();
     navigate(`/shop${query ? `?${query}` : ""}`);
+  };
+
+  const handleSuggestionSelect = () => {
+    setShowSearchDropdown(false);
+    setSearchQuery("");
+  };
+
+  const handleClearSearch = () => {
+    setSearchQuery("");
+    setShowSearchDropdown(false);
   };
 
   const closeMobileMenu = () => setIsMobileMenuOpen(false);
@@ -94,71 +154,102 @@ const Header = () => {
             <img src={logo} alt="Roiser Logo" className="h-7 w-auto object-contain sm:h-8 md:h-10" />
           </Link>
 
-          <form
-            onSubmit={handleSearchSubmit}
-            role="search"
-            className="mx-3 hidden min-w-0 max-w-xl flex-1 items-center rounded-[4px] border-2 border-[#E8E8E8] p-1.5 transition-colors focus-within:border-[#E53E3E] lg:flex"
+          <div
+            ref={desktopSearchRef}
+            className="relative mx-3 hidden min-w-0 max-w-xl flex-1 lg:block"
           >
-            <div className="relative mr-2 shrink-0 border-r border-gray-200 pr-2">
-              <button
-                type="button"
-                onClick={() => setIsCategoryOpen((open) => !open)}
-                aria-expanded={isCategoryOpen}
-                aria-controls="header-category-menu"
-                className="flex items-center gap-1.5 px-2 py-1 text-xs font-semibold text-[#1A1A1A] transition-colors hover:text-[#E53E3E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E53E3E]"
-              >
-                <span className="max-w-[110px] truncate">{selectedCategoryName}</span>
-                <IoIosArrowDown className="shrink-0 text-xs" aria-hidden="true" />
-              </button>
-              {isCategoryOpen && (
-                <>
-                  <button
-                    type="button"
-                    aria-label="Close category menu"
-                    onClick={() => setIsCategoryOpen(false)}
-                    className="fixed inset-0 z-40 cursor-default"
-                  />
-                  <div
-                    id="header-category-menu"
-                    className="absolute left-0 top-full z-50 mt-2 max-h-72 min-w-[210px] overflow-y-auto rounded-md border border-gray-200 bg-white py-1.5 shadow-2xl"
-                  >
-                    <div className="mb-1 border-b border-gray-100 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-gray-400">
-                      Filter category
-                    </div>
-                    {categories.map((category) => (
-                      <button
-                        key={category.id}
-                        type="button"
-                        onClick={() => {
-                          setSelectedCategory(category.slug);
-                          setIsCategoryOpen(false);
-                        }}
-                        className={`flex w-full items-center justify-between gap-3 px-3 py-2 text-left text-xs transition-colors ${selectedCategory === category.slug ? "bg-red-50 font-bold text-[#E53E3E]" : "text-gray-700 hover:bg-gray-50"}`}
-                      >
-                        <span>{category.name}</span>
-                        <span className="text-[10px] font-normal text-gray-400">({category.count})</span>
-                      </button>
-                    ))}
-                  </div>
-                </>
-              )}
-            </div>
-            <label htmlFor="desktop-product-search" className="sr-only">Search products</label>
-            <input
-              id="desktop-product-search"
-              type="search"
-              placeholder="Search products, brands, categories..."
-              value={searchQuery}
-              onChange={(event) => setSearchQuery(event.target.value)}
-              className="min-w-0 flex-1 bg-transparent px-2 text-sm text-[#1A1A1A] outline-none placeholder:text-gray-400"
-            />
-            <button
-              type="submit"
-              className="flex shrink-0 items-center gap-1.5 rounded-[3px] bg-[#E53E3E] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#C93232] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E53E3E]"
+            <form
+              onSubmit={handleSearchSubmit}
+              role="search"
+              className="flex items-center rounded-[4px] border-2 border-[#E8E8E8] p-1.5 transition-colors focus-within:border-[#E53E3E]"
             >
-              <FiSearch className="text-sm" aria-hidden="true" /> <span>Search</span>
-            </button>
-          </form>
+              <div className="relative mr-2 shrink-0 border-r border-gray-200 pr-2">
+                <button
+                  type="button"
+                  onClick={() => setIsCategoryOpen((open) => !open)}
+                  aria-expanded={isCategoryOpen}
+                  aria-controls="header-category-menu"
+                  className="flex items-center gap-1.5 px-2 py-1 text-xs font-semibold text-[#1A1A1A] transition-colors hover:text-[#E53E3E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E53E3E]"
+                >
+                  <span className="max-w-[110px] truncate">{selectedCategoryName}</span>
+                  <IoIosArrowDown className="shrink-0 text-xs" aria-hidden="true" />
+                </button>
+                {isCategoryOpen && (
+                  <>
+                    <button
+                      type="button"
+                      aria-label="Close category menu"
+                      onClick={() => setIsCategoryOpen(false)}
+                      className="fixed inset-0 z-40 cursor-default"
+                    />
+                    <div
+                      id="header-category-menu"
+                      className="absolute left-0 top-full z-50 mt-2 max-h-72 min-w-[210px] overflow-y-auto rounded-md border border-gray-200 bg-white py-1.5 shadow-2xl"
+                    >
+                      <div className="mb-1 border-b border-gray-100 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-gray-400">
+                        Filter category
+                      </div>
+                      {categories.map((category) => (
+                        <button
+                          key={category.id}
+                          type="button"
+                          onClick={() => {
+                            setSelectedCategory(category.slug);
+                            setIsCategoryOpen(false);
+                          }}
+                          className={`flex w-full items-center justify-between gap-3 px-3 py-2 text-left text-xs transition-colors ${selectedCategory === category.slug ? "bg-red-50 font-bold text-[#E53E3E]" : "text-gray-700 hover:bg-gray-50"}`}
+                        >
+                          <span>{category.name}</span>
+                          <span className="text-[10px] font-normal text-gray-400">({category.count})</span>
+                        </button>
+                      ))}
+                    </div>
+                  </>
+                )}
+              </div>
+              <label htmlFor="desktop-product-search" className="sr-only">Search products</label>
+              <input
+                id="desktop-product-search"
+                type="search"
+                autoComplete="off"
+                placeholder="Search products, brands, categories..."
+                value={searchQuery}
+                onFocus={() => setShowSearchDropdown(true)}
+                onChange={(event) => {
+                  setSearchQuery(event.target.value);
+                  setShowSearchDropdown(true);
+                }}
+                className="min-w-0 flex-1 bg-transparent px-2 text-sm text-[#1A1A1A] outline-none placeholder:text-gray-400"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={handleClearSearch}
+                  className="mr-2 text-gray-400 hover:text-gray-600 focus:outline-none"
+                  aria-label="Clear search"
+                >
+                  <FiX className="text-sm" />
+                </button>
+              )}
+              <button
+                type="submit"
+                className="flex shrink-0 items-center gap-1.5 rounded-[3px] bg-[#E53E3E] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#C93232] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E53E3E]"
+              >
+                <FiSearch className="text-sm" aria-hidden="true" /> <span>Search</span>
+              </button>
+            </form>
+
+            {showSearchDropdown && (
+              <SearchDropdown
+                results={filteredSuggestions}
+                query={searchQuery}
+                totalResultsCount={totalMatches}
+                isLoading={catalogLoading}
+                onSelect={handleSuggestionSelect}
+                onViewAll={() => handleSearchSubmit()}
+              />
+            )}
+          </div>
 
           <div className="flex shrink-0 items-center gap-1 sm:gap-2 lg:gap-3">
             <a
@@ -211,28 +302,56 @@ const Header = () => {
           </div>
         </div>
 
-        <form
-          onSubmit={handleSearchSubmit}
-          role="search"
-          className="mt-2.5 flex items-center rounded-[4px] border border-gray-200 p-1 transition-colors focus-within:border-[#E53E3E] lg:hidden"
-        >
-          <label htmlFor="mobile-product-search" className="sr-only">Search products</label>
-          <input
-            id="mobile-product-search"
-            type="search"
-            placeholder="Search products..."
-            value={searchQuery}
-            onChange={(event) => setSearchQuery(event.target.value)}
-            className="min-w-0 flex-1 bg-transparent px-2 py-1 text-xs text-[#1A1A1A] outline-none"
-          />
-          <button
-            type="submit"
-            aria-label="Search"
-            className="flex size-8 shrink-0 items-center justify-center rounded-[3px] bg-[#E53E3E] text-white transition-colors hover:bg-[#C93232] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E53E3E]"
+        <div ref={mobileSearchRef} className="relative mt-2.5 lg:hidden">
+          <form
+            onSubmit={handleSearchSubmit}
+            role="search"
+            className="flex items-center rounded-[4px] border border-gray-200 p-1 transition-colors focus-within:border-[#E53E3E]"
           >
-            <FiSearch aria-hidden="true" />
-          </button>
-        </form>
+            <label htmlFor="mobile-product-search" className="sr-only">Search products</label>
+            <input
+              id="mobile-product-search"
+              type="search"
+              autoComplete="off"
+              placeholder="Search products..."
+              value={searchQuery}
+              onFocus={() => setShowSearchDropdown(true)}
+              onChange={(event) => {
+                setSearchQuery(event.target.value);
+                setShowSearchDropdown(true);
+              }}
+              className="min-w-0 flex-1 bg-transparent px-2 py-1 text-xs text-[#1A1A1A] outline-none"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={handleClearSearch}
+                className="mr-1 text-gray-400 hover:text-gray-600 focus:outline-none"
+                aria-label="Clear search"
+              >
+                <FiX className="text-sm" />
+              </button>
+            )}
+            <button
+              type="submit"
+              aria-label="Search"
+              className="flex size-8 shrink-0 items-center justify-center rounded-[3px] bg-[#E53E3E] text-white transition-colors hover:bg-[#C93232] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E53E3E]"
+            >
+              <FiSearch aria-hidden="true" />
+            </button>
+          </form>
+
+          {showSearchDropdown && (
+            <SearchDropdown
+              results={filteredSuggestions}
+              query={searchQuery}
+              totalResultsCount={totalMatches}
+              isLoading={catalogLoading}
+              onSelect={handleSuggestionSelect}
+              onViewAll={() => handleSearchSubmit()}
+            />
+          )}
+        </div>
       </Container>
 
       <nav className="hidden bg-[#1A1A1A] text-white lg:block" aria-label="Main navigation">
@@ -243,7 +362,7 @@ const Header = () => {
               to="/shop"
               className="flex items-center gap-2 rounded-sm bg-[#E53E3E] px-4 py-2 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#C93232] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              <span>Get 30% off today</span>
+              <span>{banners.announcement?.saleButtonText || "Get 30% off today"}</span>
               <span className="rounded-full bg-white px-1.5 py-0.5 text-[10px] text-[#E53E3E]">SALE</span>
             </Link>
           </div>

@@ -35,7 +35,7 @@ const ProductDetails = () => {
   const lenis = useLenis();
   const previousSlug = useRef(slug);
 
-  const product = products.find((p) => p.slug === slug);
+  const product = products.find((p) => p.slug === slug || p.id === slug || String(p.id) === String(slug));
 
   const [userSelectedImage, setUserSelectedImage] = useState(null);
   const [userSelectedSize, setUserSelectedSize] = useState(null);
