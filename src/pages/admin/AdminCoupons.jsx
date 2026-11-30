@@ -6,6 +6,7 @@ export const AdminCoupons = () => {
   const { storeCoupons, addStoreCoupon, updateStoreCoupon, deleteStoreCoupon } = useCart();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [copiedCode, setCopiedCode] = useState(null);
+  const [formError, setFormError] = useState(null);
 
   // Form State
   const [code, setCode] = useState("");
@@ -18,6 +19,7 @@ export const AdminCoupons = () => {
     setDiscountPercent("20");
     setLabel("");
     setMinPurchase("0");
+    setFormError(null);
     setIsModalOpen(true);
   };
 
@@ -29,16 +31,27 @@ export const AdminCoupons = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!code || !discountPercent) return;
+    const normalizedCode = code.trim().toUpperCase();
+    const percentNum = Number(discountPercent);
+    if (!normalizedCode || Number.isNaN(percentNum) || percentNum < 1 || percentNum > 100) {
+      setFormError("Please enter a valid code and a discount between 1% and 100%.");
+      return;
+    }
+
+    if ((storeCoupons || []).some((c) => c.code.toUpperCase() === normalizedCode)) {
+      setFormError(`Promo code "${normalizedCode}" already exists.`);
+      return;
+    }
 
     addStoreCoupon({
-      code: code.trim().toUpperCase(),
-      discountRate: Number(discountPercent) / 100,
-      label: label.trim() || `${discountPercent}% Promotional Discount`,
+      code: normalizedCode,
+      discountRate: percentNum / 100,
+      label: label.trim() || `${percentNum}% Promotional Discount`,
       minPurchase: Number(minPurchase || 0),
       isActive: true,
     });
 
+    setFormError(null);
     setIsModalOpen(false);
   };
 
@@ -160,6 +173,11 @@ export const AdminCoupons = () => {
             </div>
 
             <form onSubmit={handleSubmit} className="mt-4 space-y-4 text-xs">
+              {formError && (
+                <div className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-xs font-medium text-red-700">
+                  {formError}
+                </div>
+              )}
               <div>
                 <label className="block font-semibold text-gray-700">Promo Code</label>
                 <input
