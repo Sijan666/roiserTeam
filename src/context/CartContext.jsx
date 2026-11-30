@@ -4,6 +4,34 @@ import { CartContext } from "./cart.context";
 
 const CART_STORAGE_KEY = "roiser_cart";
 const COUPON_STORAGE_KEY = "roiser_coupon";
+export const ALL_COUPONS_STORAGE_KEY = "roiser_store_coupons";
+
+const DEFAULT_COUPONS = [
+  {
+    id: "cp-1",
+    code: "ROISER15",
+    discountRate: 0.15,
+    label: "15% Promo Discount",
+    minPurchase: 0,
+    isActive: true,
+  },
+  {
+    id: "cp-2",
+    code: "WELCOME15",
+    discountRate: 0.15,
+    label: "Welcome 15% Off",
+    minPurchase: 0,
+    isActive: true,
+  },
+  {
+    id: "cp-3",
+    code: "ROISER30",
+    discountRate: 0.30,
+    label: "30% VIP Promo Discount",
+    minPurchase: 50,
+    isActive: true,
+  },
+];
 
 export const CartProvider = ({ children }) => {
   const [cart, setCart] = useState(() => storage.get(CART_STORAGE_KEY, []));
@@ -105,29 +133,48 @@ export const CartProvider = ({ children }) => {
     setAppliedCoupon(null);
   };
 
+  const [storeCoupons, setStoreCoupons] = useState(() => {
+    const saved = storage.get(ALL_COUPONS_STORAGE_KEY, null);
+    if (saved && Array.isArray(saved) && saved.length > 0) return saved;
+    storage.set(ALL_COUPONS_STORAGE_KEY, DEFAULT_COUPONS);
+    return DEFAULT_COUPONS;
+  });
+
+  useEffect(() => {
+    storage.set(ALL_COUPONS_STORAGE_KEY, storeCoupons);
+  }, [storeCoupons]);
+
   const applyCoupon = (rawCode) => {
     const code = (rawCode || "").trim().toUpperCase();
     if (!code) {
       return { success: false, error: "Please enter a promo code." };
     }
 
-    if (code === "ROISER15" || code === "WELCOME15") {
-      const coupon = { code, discountRate: 0.15, label: "15% Promo Discount" };
+    // Lookup dynamically in active store coupons
+    const matched = storeCoupons.find(
+      (c) => c.code.toUpperCase() === code && c.isActive !== false
+    );
+
+    if (matched) {
+      if (matched.minPurchase && cartSubtotal < matched.minPurchase) {
+        return {
+          success: false,
+          error: `Minimum order of $${matched.minPurchase} required for this coupon.`,
+        };
+      }
+
+      const coupon = {
+        code: matched.code,
+        discountRate: Number(matched.discountRate),
+        label: matched.label || `${Math.round(matched.discountRate * 100)}% Discount`,
+      };
       setAppliedCoupon(coupon);
-      setLastNotification("15% Promo discount applied!");
+      setLastNotification(`${coupon.label} applied!`);
       setTimeout(() => setLastNotification(null), 3000);
       return { success: true, coupon };
     }
 
-    if (code === "ROISER30") {
-      const coupon = { code, discountRate: 0.30, label: "30% VIP Promo Discount" };
-      setAppliedCoupon(coupon);
-      setLastNotification("30% VIP promo discount applied!");
-      setTimeout(() => setLastNotification(null), 3000);
-      return { success: true, coupon };
-    }
-
-    return { success: false, error: "Invalid promo code. Try 'ROISER15' or 'ROISER30'." };
+    return { success: false, error: "Invalid or expired promo code." };
   };
 
   const removeCoupon = () => {
@@ -146,6 +193,29 @@ export const CartProvider = ({ children }) => {
   const discountRate = appliedCoupon ? appliedCoupon.discountRate : 0;
   const discountAmount = Number((cartSubtotal * discountRate).toFixed(2));
 
+  const addStoreCoupon = (newCoupon) => {
+    const coupon = {
+      ...newCoupon,
+      id: "cp-" + Date.now(),
+      code: newCoupon.code.trim().toUpperCase(),
+      discountRate: Number(newCoupon.discountRate),
+      minPurchase: Number(newCoupon.minPurchase || 0),
+      isActive: newCoupon.isActive !== false,
+    };
+    setStoreCoupons((prev) => [coupon, ...prev]);
+    return coupon;
+  };
+
+  const updateStoreCoupon = (id, updates) => {
+    setStoreCoupons((prev) =>
+      prev.map((c) => (c.id === id ? { ...c, ...updates } : c))
+    );
+  };
+
+  const deleteStoreCoupon = (id) => {
+    setStoreCoupons((prev) => prev.filter((c) => c.id !== id));
+  };
+
   return (
     <CartContext.Provider
       value={{
@@ -157,6 +227,10 @@ export const CartProvider = ({ children }) => {
         discountAmount,
         applyCoupon,
         removeCoupon,
+        storeCoupons,
+        addStoreCoupon,
+        updateStoreCoupon,
+        deleteStoreCoupon,
         isCartOpen,
         openCart,
         closeCart,
