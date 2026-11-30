@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { FaArrowRight } from "react-icons/fa";
 import Container from "../../common/Container";
+import { useBanners } from "../../../context/BannerContext";
 
 const heroSlugs = ["womens-dresses", "mens-shirts", "womens-bags", "womens-shoes"];
 
@@ -28,6 +29,7 @@ const ArrowDot = ({ className = "" }) => (
 );
 
 const HomeHero = ({ categories = [] }) => {
+  const { banners } = useBanners();
   const heroCategories = heroSlugs
     .map((slug) => categories.find((category) => category.slug === slug))
     .filter(Boolean);
@@ -52,20 +54,21 @@ const HomeHero = ({ categories = [] }) => {
             <div className="relative">
               <p className="mb-6 inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-2 text-sm font-semibold">
                 <span className="h-1.5 w-1.5 rounded-full bg-white" />
-                The new season
+                {banners.heroBanner?.badge || "The new season"}
               </p>
               <h1 className="font-serif text-4xl font-semibold leading-[1.02] tracking-[-0.03em] sm:text-5xl xl:text-[3.5rem]">
-                A little more refined.
+                {banners.heroBanner?.heading || "A little more refined."}
               </h1>
               <p className="mt-5 max-w-sm text-base leading-7 text-white">
-                Discover considered silhouettes, beautiful details, and pieces made to feel like you.
+                {banners.heroBanner?.subheading ||
+                  "Discover considered silhouettes, beautiful details, and pieces made to feel like you."}
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
                 <Link
                   to="/shop"
                   className="group inline-flex min-h-12 items-center gap-3 rounded-full bg-white py-2 pl-6 pr-2 text-sm font-semibold text-[#C42B2B] transition-colors hover:bg-[#1A1A1A] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
-                  Explore the edit
+                  {banners.heroBanner?.primaryButtonText || "Explore the edit"}
                   <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#C42B2B] text-white transition-transform duration-300 group-hover:translate-x-0.5">
                     <FaArrowRight className="text-[10px]" />
                   </span>

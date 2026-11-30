@@ -9,6 +9,7 @@ import { CartProvider } from "./context/CartContext";
 import { WishlistProvider } from "./context/WishlistContext";
 import { AuthProvider } from "./context/AuthContext";
 import { CatalogProvider } from "./context/CatalogContext";
+import { BannerProvider } from "./context/BannerContext";
 
 createRoot(document.getElementById("root")).render(
   <HelmetProvider>
@@ -17,11 +18,13 @@ createRoot(document.getElementById("root")).render(
         <CurrencyProvider>
           <AuthProvider>
             <CatalogProvider>
-              <WishlistProvider>
-                <CartProvider>
-                  <App />
-                </CartProvider>
-              </WishlistProvider>
+              <BannerProvider>
+                <WishlistProvider>
+                  <CartProvider>
+                    <App />
+                  </CartProvider>
+                </WishlistProvider>
+              </BannerProvider>
             </CatalogProvider>
           </AuthProvider>
         </CurrencyProvider>
