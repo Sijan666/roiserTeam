@@ -38,6 +38,9 @@ const AdminOrders = lazy(() =>
 const AdminProducts = lazy(() =>
   import("./pages/admin/AdminProducts").then((m) => ({ default: m.AdminProducts }))
 );
+const AdminInventory = lazy(() =>
+  import("./pages/admin/AdminInventory").then((m) => ({ default: m.AdminInventory }))
+);
 const AdminCoupons = lazy(() =>
   import("./pages/admin/AdminCoupons").then((m) => ({ default: m.AdminCoupons }))
 );
@@ -46,6 +49,9 @@ const AdminCustomers = lazy(() =>
 );
 const AdminBanners = lazy(() =>
   import("./pages/admin/AdminBanners").then((m) => ({ default: m.AdminBanners }))
+);
+const AdminReviews = lazy(() =>
+  import("./pages/admin/AdminReviews").then((m) => ({ default: m.AdminReviews }))
 );
 
 const ProtectedRoute = ({ children }) => {
@@ -182,9 +188,11 @@ function App() {
             <Route index element={<AdminOverview />} />
             <Route path="orders" element={<AdminOrders />} />
             <Route path="products" element={<AdminProducts />} />
+            <Route path="inventory" element={<AdminInventory />} />
             <Route path="coupons" element={<AdminCoupons />} />
             <Route path="customers" element={<AdminCustomers />} />
             <Route path="banners" element={<AdminBanners />} />
+            <Route path="reviews" element={<AdminReviews />} />
           </Route>
 
           {/* 404 Catch-All */}
