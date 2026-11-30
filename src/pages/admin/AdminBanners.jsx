@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { FiSliders, FiCheck, FiRotateCcw, FiEye, FiVolume2, FiImage } from "react-icons/fi";
-import { useBanners } from "../../context/BannerContext";
+import { useBanners } from "../../hooks/useBanners";
 
 export const AdminBanners = () => {
   const { banners, updateBanners, resetBanners } = useBanners();
@@ -121,6 +121,16 @@ export const AdminBanners = () => {
                 placeholder="e.g. Get 30% off today"
               />
             </div>
+
+            <label className="flex items-center justify-between rounded-lg border border-gray-200 px-3 py-2.5 cursor-pointer">
+              <span className="font-semibold text-gray-700">Show Top Promo Notice</span>
+              <input
+                type="checkbox"
+                checked={isAnnouncementEnabled}
+                onChange={(e) => setIsAnnouncementEnabled(e.target.checked)}
+                className="h-4 w-4 accent-[#E53E3E]"
+              />
+            </label>
 
             {/* Live Preview Box */}
             <div className="mt-3 rounded-lg border border-gray-200 bg-gray-50 p-3">

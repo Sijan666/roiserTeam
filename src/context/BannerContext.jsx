@@ -1,5 +1,6 @@
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { storage } from "../utils/storage";
+import { BannerContext } from "./banner.context";
 
 const BANNER_STORAGE_KEY = "roiser_site_banners";
 
@@ -20,13 +21,14 @@ const DEFAULT_BANNER_CONFIG = {
   },
 };
 
-const BannerContext = createContext(null);
-
 export const BannerProvider = ({ children }) => {
   const [banners, setBanners] = useState(() => {
     const saved = storage.get(BANNER_STORAGE_KEY, null);
     if (saved && typeof saved === "object") {
-      return { ...DEFAULT_BANNER_CONFIG, ...saved };
+      return {
+        announcement: { ...DEFAULT_BANNER_CONFIG.announcement, ...(saved.announcement || {}) },
+        heroBanner: { ...DEFAULT_BANNER_CONFIG.heroBanner, ...(saved.heroBanner || {}) },
+      };
     }
     return DEFAULT_BANNER_CONFIG;
   });
@@ -54,12 +56,4 @@ export const BannerProvider = ({ children }) => {
       {children}
     </BannerContext.Provider>
   );
-};
-
-export const useBanners = () => {
-  const context = useContext(BannerContext);
-  if (!context) {
-    throw new Error("useBanners must be used within a BannerProvider");
-  }
-  return context;
 };

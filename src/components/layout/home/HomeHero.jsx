@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { FaArrowRight } from "react-icons/fa";
 import Container from "../../common/Container";
-import { useBanners } from "../../../context/BannerContext";
+import { useBanners } from "../../../hooks/useBanners";
 
 const heroSlugs = ["womens-dresses", "mens-shirts", "womens-bags", "womens-shoes"];
 
@@ -65,7 +65,7 @@ const HomeHero = ({ categories = [] }) => {
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
                 <Link
-                  to="/shop"
+                  to={banners.heroBanner?.primaryButtonLink || "/shop"}
                   className="group inline-flex min-h-12 items-center gap-3 rounded-full bg-white py-2 pl-6 pr-2 text-sm font-semibold text-[#C42B2B] transition-colors hover:bg-[#1A1A1A] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   {banners.heroBanner?.primaryButtonText || "Explore the edit"}

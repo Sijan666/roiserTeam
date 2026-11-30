@@ -6,7 +6,7 @@ import { Popover, PopoverButton, PopoverPanel } from "@headlessui/react";
 import { useWishlist } from "../../hooks/useWishlist";
 import { useAuth } from "../../hooks/useAuth";
 import { useCurrency } from "../../hooks/useCurrency";
-import { useBanners } from "../../context/BannerContext";
+import { useBanners } from "../../hooks/useBanners";
 
 const HeaderTop = () => {
   const { wishlistCount } = useWishlist();
@@ -133,9 +133,11 @@ const HeaderTop = () => {
 
           {/* Center Promo */}
           <div>
-            <p className="font-normal text-white/90">
-              {banners.announcement?.text || "Free worldwide shipping on all orders over $150"}
-            </p>
+            {banners.announcement?.isEnabled !== false && (
+              <p className="font-normal text-white/90">
+                {banners.announcement?.text || "Free worldwide shipping on all orders over $150"}
+              </p>
+            )}
           </div>
 
           {/* Right Selectors */}
