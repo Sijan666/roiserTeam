@@ -88,6 +88,7 @@ const Checkout = () => {
       orderId,
       userId: user.id || null,
       userEmail: user.email,
+      status: "Pending",
       createdAt: createOrderTimestamp(),
       customer: formData,
       items: cart,

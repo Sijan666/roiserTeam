@@ -190,6 +190,22 @@ export const CartProvider = ({ children }) => {
     (total, item) => total + item.price * item.quantity,
     0
   );
+
+  // Revalidate applied coupon against active store coupons & minPurchase
+  useEffect(() => {
+    if (!appliedCoupon) return;
+    const matched = storeCoupons.find(
+      (c) => c.code.toUpperCase() === appliedCoupon.code?.toUpperCase()
+    );
+    if (
+      !matched ||
+      matched.isActive === false ||
+      (matched.minPurchase && cartSubtotal < matched.minPurchase)
+    ) {
+      setAppliedCoupon(null);
+    }
+  }, [appliedCoupon, storeCoupons, cartSubtotal]);
+
   const discountRate = appliedCoupon ? appliedCoupon.discountRate : 0;
   const discountAmount = Number((cartSubtotal * discountRate).toFixed(2));
 

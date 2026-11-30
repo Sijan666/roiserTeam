@@ -5,26 +5,32 @@ import {
   FiDollarSign,
   FiSearch,
   FiEye,
-  FiMail,
-  FiCalendar,
-  FiPackage,
   FiUserCheck,
 } from "react-icons/fi";
 import { storage } from "../../utils/storage";
 import { useCurrency } from "../../hooks/useCurrency";
+import {
+  getOrderId,
+  getOrderTotal,
+  getOrderStatus,
+  getOrderCustomerEmail,
+  getOrderCustomerName,
+  getOrderStatusBadgeClass,
+} from "../../utils/orderHelpers";
 
 export const AdminCustomers = () => {
   const { formatPrice } = useCurrency();
   const [search, setSearch] = useState("");
   const [selectedCustomer, setSelectedCustomer] = useState(null);
 
-  // Load all accounts and all orders
   const accounts = useMemo(() => {
-    return storage.get("roiser_accounts", []);
+    const saved = storage.get("roiser_accounts", []);
+    return Array.isArray(saved) ? saved : [];
   }, []);
 
   const orders = useMemo(() => {
-    return storage.get("roiser_orders", []);
+    const saved = storage.get("roiser_orders", []);
+    return Array.isArray(saved) ? saved : [];
   }, []);
 
   // Compute aggregated customer profiles
@@ -33,10 +39,11 @@ export const AdminCustomers = () => {
 
     // 1. Process registered accounts
     accounts.forEach((acc) => {
+      if (!acc || !acc.email) return;
       const email = acc.email.toLowerCase();
       customerMap.set(email, {
         id: acc.id,
-        name: acc.name,
+        name: acc.name || "Member",
         email: acc.email,
         joinedDate: acc.joinedDate || new Date().toISOString(),
         isRegistered: true,
@@ -47,16 +54,15 @@ export const AdminCustomers = () => {
 
     // 2. Process all orders to attach history or add guest purchasers
     orders.forEach((order) => {
-      const email = (order.customer?.email || order.userEmail || "").toLowerCase();
+      if (!order) return;
+      const email = getOrderCustomerEmail(order).toLowerCase();
       if (!email) return;
 
       if (!customerMap.has(email)) {
         customerMap.set(email, {
           id: "guest-" + email,
-          name: order.customer?.firstName
-            ? `${order.customer.firstName} ${order.customer.lastName || ""}`
-            : "Customer",
-          email: email,
+          name: getOrderCustomerName(order),
+          email,
           joinedDate: order.createdAt || new Date().toISOString(),
           isRegistered: false,
           orders: [],
@@ -66,7 +72,9 @@ export const AdminCustomers = () => {
 
       const cust = customerMap.get(email);
       cust.orders.push(order);
-      cust.totalSpent += Number(order.total) || 0;
+      if (getOrderStatus(order) !== "Cancelled") {
+        cust.totalSpent += getOrderTotal(order);
+      }
     });
 
     return Array.from(customerMap.values());
@@ -78,8 +86,8 @@ export const AdminCustomers = () => {
     if (!q) return customerList;
     return customerList.filter(
       (c) =>
-        c.name.toLowerCase().includes(q) ||
-        c.email.toLowerCase().includes(q)
+        (c.name || "").toLowerCase().includes(q) ||
+        (c.email || "").toLowerCase().includes(q)
     );
   }, [customerList, search]);
 
@@ -114,7 +122,7 @@ export const AdminCustomers = () => {
             </div>
           </div>
           <p className="mt-2 text-2xl font-bold text-gray-900">{totalCustomers}</p>
-          <span className="text-xs text-gray-400">Registered members & buyers</span>
+          <span className="text-xs text-gray-400">Registered members &amp; buyers</span>
         </div>
 
         <div className="rounded-xl border border-gray-100 bg-white p-5 shadow-sm">
@@ -249,9 +257,7 @@ export const AdminCustomers = () => {
                   {selectedCustomer.name.slice(0, 2).toUpperCase()}
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-gray-900">
-                    {selectedCustomer.name}
-                  </h3>
+                  <h3 className="text-base font-bold text-gray-900">{selectedCustomer.name}</h3>
                   <p className="text-xs text-gray-500">{selectedCustomer.email}</p>
                 </div>
               </div>
@@ -288,51 +294,49 @@ export const AdminCustomers = () => {
 
               {selectedCustomer.orders.length > 0 ? (
                 <div className="mt-2 divide-y divide-gray-100 border-y border-gray-100">
-                  {selectedCustomer.orders.map((ord) => (
-                    <div key={ord.id} className="py-3 text-xs">
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <span className="font-bold text-gray-900">#{ord.id}</span>
-                          <span className="ml-2 text-gray-400">
-                            {ord.createdAt
-                              ? new Date(ord.createdAt).toLocaleDateString()
-                              : "Recent"}
-                          </span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <span className="font-bold text-gray-900">
-                            {formatPrice(ord.total)}
-                          </span>
-                          <span
-                            className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${
-                              ord.status === "Delivered"
-                                ? "bg-green-100 text-green-700"
-                                : ord.status === "Shipped"
-                                ? "bg-blue-100 text-blue-700"
-                                : "bg-amber-100 text-amber-700"
-                            }`}
-                          >
-                            {ord.status || "Pending"}
-                          </span>
-                        </div>
-                      </div>
+                  {selectedCustomer.orders.map((ord) => {
+                    const id = getOrderId(ord);
+                    const status = getOrderStatus(ord);
+                    const total = getOrderTotal(ord);
 
-                      {/* Items Preview */}
-                      <div className="mt-2 flex flex-wrap gap-2">
-                        {ord.items?.map((item, i) => (
-                          <div
-                            key={i}
-                            className="flex items-center gap-1.5 rounded bg-gray-100 px-2 py-1 text-[11px] text-gray-700"
-                          >
-                            <span className="font-medium truncate max-w-[150px]">
-                              {item.title}
+                    return (
+                      <div key={id} className="py-3 text-xs">
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <span className="font-bold text-gray-900">#{id}</span>
+                            <span className="ml-2 text-gray-400">
+                              {ord.createdAt
+                                ? new Date(ord.createdAt).toLocaleDateString()
+                                : "Recent"}
                             </span>
-                            <span className="text-gray-400">x{item.quantity}</span>
                           </div>
-                        ))}
+                          <div className="flex items-center gap-2">
+                            <span className="font-bold text-gray-900">{formatPrice(total)}</span>
+                            <span
+                              className={`rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase ${getOrderStatusBadgeClass(status)}`}
+                            >
+                              {status}
+                            </span>
+                          </div>
+                        </div>
+
+                        {/* Items Preview */}
+                        <div className="mt-2 flex flex-wrap gap-2">
+                          {(ord.items || []).map((item, i) => (
+                            <div
+                              key={i}
+                              className="flex items-center gap-1.5 rounded bg-gray-100 px-2 py-1 text-[11px] text-gray-700"
+                            >
+                              <span className="font-medium truncate max-w-[150px]">
+                                {item.title}
+                              </span>
+                              <span className="text-gray-400">x{item.quantity}</span>
+                            </div>
+                          ))}
+                        </div>
                       </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               ) : (
                 <div className="py-8 text-center text-xs text-gray-400">
