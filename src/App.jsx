@@ -25,6 +25,29 @@ const Login = lazy(() => import("./pages/Login"));
 const Signup = lazy(() => import("./pages/Signup"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
+// Admin Dashboard Components
+const AdminLayout = lazy(() =>
+  import("./components/admin/AdminLayout").then((m) => ({ default: m.AdminLayout }))
+);
+const AdminOverview = lazy(() =>
+  import("./pages/admin/AdminOverview").then((m) => ({ default: m.AdminOverview }))
+);
+const AdminOrders = lazy(() =>
+  import("./pages/admin/AdminOrders").then((m) => ({ default: m.AdminOrders }))
+);
+const AdminProducts = lazy(() =>
+  import("./pages/admin/AdminProducts").then((m) => ({ default: m.AdminProducts }))
+);
+const AdminCoupons = lazy(() =>
+  import("./pages/admin/AdminCoupons").then((m) => ({ default: m.AdminCoupons }))
+);
+const AdminCustomers = lazy(() =>
+  import("./pages/admin/AdminCustomers").then((m) => ({ default: m.AdminCustomers }))
+);
+const AdminBanners = lazy(() =>
+  import("./pages/admin/AdminBanners").then((m) => ({ default: m.AdminBanners }))
+);
+
 const ProtectedRoute = ({ children }) => {
   const { isAuthenticated } = useAuth();
   const location = useLocation();
@@ -37,6 +60,27 @@ const ProtectedRoute = ({ children }) => {
         replace
       />
     );
+  }
+
+  return children;
+};
+
+const AdminRoute = ({ children }) => {
+  const { isAuthenticated, isAdmin } = useAuth();
+  const location = useLocation();
+
+  if (!isAuthenticated) {
+    return (
+      <Navigate
+        to="/login"
+        state={{ from: `${location.pathname}${location.search}` }}
+        replace
+      />
+    );
+  }
+
+  if (!isAdmin) {
+    return <Navigate to="/account" replace />;
   }
 
   return children;
@@ -124,6 +168,23 @@ function App() {
               path="productdetails"
               element={<Navigate to="/product/monica-diara-party-dress" replace />}
             />
+          </Route>
+
+          {/* Admin Dashboard Routes (Strictly Restricted) */}
+          <Route
+            path="admin"
+            element={
+              <AdminRoute>
+                <AdminLayout />
+              </AdminRoute>
+            }
+          >
+            <Route index element={<AdminOverview />} />
+            <Route path="orders" element={<AdminOrders />} />
+            <Route path="products" element={<AdminProducts />} />
+            <Route path="coupons" element={<AdminCoupons />} />
+            <Route path="customers" element={<AdminCustomers />} />
+            <Route path="banners" element={<AdminBanners />} />
           </Route>
 
           {/* 404 Catch-All */}

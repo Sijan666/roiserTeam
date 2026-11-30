@@ -1,0 +1,182 @@
+import React, { useState } from "react";
+import { Link, NavLink, Outlet, useNavigate, useLocation } from "react-router-dom";
+import {
+  FiGrid,
+  FiShoppingBag,
+  FiBox,
+  FiTag,
+  FiUsers,
+  FiSliders,
+  FiLogOut,
+  FiArrowLeft,
+  FiMenu,
+  FiX,
+  FiHome,
+} from "react-icons/fi";
+import { useAuth } from "../../hooks/useAuth";
+import logo from "../../assets/logo.png";
+
+const navItems = [
+  { to: "/admin", end: true, label: "Overview", icon: FiGrid },
+  { to: "/admin/orders", label: "Orders", icon: FiShoppingBag },
+  { to: "/admin/products", label: "Products", icon: FiBox },
+  { to: "/admin/coupons", label: "Coupons & Discounts", icon: FiTag },
+  { to: "/admin/customers", label: "Customers", icon: FiUsers },
+  { to: "/admin/banners", label: "Banners & Notices", icon: FiSliders },
+];
+
+export const AdminLayout = () => {
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  const handleLogout = () => {
+    logout();
+    navigate("/login");
+  };
+
+  const closeSidebar = () => setIsMobileMenuOpen(false);
+
+  return (
+    <div className="flex min-h-screen bg-gray-50 font-sans text-gray-900">
+      {/* Mobile Backdrop */}
+      {isMobileMenuOpen && (
+        <div
+          role="button"
+          tabIndex={0}
+          aria-label="Close navigation"
+          onClick={closeSidebar}
+          onKeyDown={(e) => e.key === "Escape" && closeSidebar()}
+          className="fixed inset-0 z-40 bg-black/50 backdrop-blur-xs transition-opacity lg:hidden"
+        />
+      )}
+
+      {/* Sidebar (Desktop sticky, Mobile drawer) */}
+      <aside
+        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-gray-200 bg-white transition-transform duration-300 ease-in-out lg:static lg:translate-x-0 ${
+          isMobileMenuOpen ? "translate-x-0 shadow-2xl" : "-translate-x-full"
+        }`}
+      >
+        {/* Brand Header */}
+        <div className="flex h-16 items-center justify-between border-b border-gray-100 px-6">
+          <div className="flex items-center gap-2.5">
+            <img src={logo} alt="Roiser" className="h-6 w-auto sm:h-7" />
+            <span className="rounded bg-red-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#E53E3E]">
+              Admin
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={closeSidebar}
+            className="rounded-md p-1.5 text-gray-400 hover:bg-gray-100 hover:text-gray-700 lg:hidden"
+            aria-label="Close menu"
+          >
+            <FiX className="text-xl" />
+          </button>
+        </div>
+
+        {/* Navigation */}
+        <div className="flex-1 space-y-1 overflow-y-auto px-4 py-5">
+          <div className="mb-2 px-3 text-[11px] font-bold uppercase tracking-wider text-gray-400">
+            Store Management
+          </div>
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            return (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.end}
+                onClick={closeSidebar}
+                className={({ isActive }) =>
+                  `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
+                    isActive
+                      ? "bg-[#E53E3E] text-white shadow-sm"
+                      : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"
+                  }`
+                }
+              >
+                <Icon className="text-base shrink-0" />
+                <span className="truncate">{item.label}</span>
+              </NavLink>
+            );
+          })}
+
+          <div className="mb-2 mt-6 px-3 text-[11px] font-bold uppercase tracking-wider text-gray-400">
+            Storefront
+          </div>
+          <Link
+            to="/"
+            onClick={closeSidebar}
+            className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900"
+          >
+            <FiHome className="text-base shrink-0" />
+            <span>Store Homepage</span>
+          </Link>
+          <Link
+            to="/shop"
+            onClick={closeSidebar}
+            className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900"
+          >
+            <FiArrowLeft className="text-base shrink-0" />
+            <span>Customer Shop</span>
+          </Link>
+        </div>
+
+        {/* Footer / Profile */}
+        <div className="border-t border-gray-100 p-4">
+          <div className="flex items-center justify-between rounded-lg bg-gray-50 p-2.5">
+            <div className="min-w-0 pr-2">
+              <p className="truncate text-xs font-semibold text-gray-900">{user?.name || "Admin"}</p>
+              <p className="truncate text-[11px] text-gray-500">{user?.email || "admin@roiser.com"}</p>
+            </div>
+            <button
+              type="button"
+              onClick={handleLogout}
+              title="Sign Out"
+              className="rounded p-1.5 text-gray-400 hover:bg-gray-200 hover:text-red-600"
+            >
+              <FiLogOut className="text-base" />
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      {/* Main Content Area */}
+      <div className="flex flex-1 flex-col min-w-0 overflow-hidden">
+        {/* Top Navbar */}
+        <header className="flex h-16 shrink-0 items-center justify-between border-b border-gray-200 bg-white px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setIsMobileMenuOpen(true)}
+              className="rounded-lg p-2 text-gray-600 hover:bg-gray-100 lg:hidden focus:outline-none"
+              aria-label="Open mobile menu"
+            >
+              <FiMenu className="text-xl" />
+            </button>
+            <span className="text-xs sm:text-sm font-medium text-gray-600">
+              Admin Control Center
+            </span>
+          </div>
+          <div className="flex items-center gap-2 sm:gap-4">
+            <Link
+              to="/shop"
+              className="rounded-md border border-gray-200 px-2.5 py-1 sm:px-3 sm:py-1.5 text-[11px] sm:text-xs font-semibold text-gray-700 transition hover:bg-gray-50"
+            >
+              Live Store
+            </Link>
+          </div>
+        </header>
+
+        {/* Page Content */}
+        <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
+          <div className="mx-auto max-w-7xl">
+            <Outlet />
+          </div>
+        </main>
+      </div>
+    </div>
+  );
+};
