@@ -1,12 +1,14 @@
-import React, { useState } from "react";
-import { Link, NavLink, Outlet, useNavigate, useLocation } from "react-router-dom";
+import React, { useState, useMemo } from "react";
+import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
 import {
   FiGrid,
   FiShoppingBag,
   FiBox,
+  FiLayers,
   FiTag,
   FiUsers,
   FiSliders,
+  FiMessageSquare,
   FiLogOut,
   FiArrowLeft,
   FiMenu,
@@ -14,22 +16,32 @@ import {
   FiHome,
 } from "react-icons/fi";
 import { useAuth } from "../../hooks/useAuth";
+import { useCatalog } from "../../hooks/useCatalog";
+import { getProductStock } from "../../utils/productHelpers";
 import logo from "../../assets/logo.png";
 
 const navItems = [
   { to: "/admin", end: true, label: "Overview", icon: FiGrid },
   { to: "/admin/orders", label: "Orders", icon: FiShoppingBag },
   { to: "/admin/products", label: "Products", icon: FiBox },
+  { to: "/admin/inventory", label: "Inventory & Restock", icon: FiLayers, hasAlert: true },
   { to: "/admin/coupons", label: "Coupons & Discounts", icon: FiTag },
   { to: "/admin/customers", label: "Customers", icon: FiUsers },
   { to: "/admin/banners", label: "Banners & Notices", icon: FiSliders },
+  { to: "/admin/reviews", label: "Customer Reviews", icon: FiMessageSquare },
 ];
 
 export const AdminLayout = () => {
   const { user, logout } = useAuth();
+  const { products } = useCatalog();
   const navigate = useNavigate();
-  const location = useLocation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  const lowStockCount = useMemo(() => {
+    return (products || []).filter(
+      (p) => getProductStock(p) <= 5
+    ).length;
+  }, [products]);
 
   const handleLogout = () => {
     logout();
@@ -61,7 +73,9 @@ export const AdminLayout = () => {
         {/* Brand Header */}
         <div className="flex h-16 items-center justify-between border-b border-gray-100 px-6">
           <div className="flex items-center gap-2.5">
-            <img src={logo} alt="Roiser" className="h-6 w-auto sm:h-7" />
+            <Link to={'/'}>
+              <img src={logo} alt="Roiser" className="h-6 w-auto sm:h-7" />
+            </Link>
             <span className="rounded bg-red-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#E53E3E]">
               Admin
             </span>
@@ -97,8 +111,23 @@ export const AdminLayout = () => {
                   }`
                 }
               >
-                <Icon className="text-base shrink-0" />
-                <span className="truncate">{item.label}</span>
+                {({ isActive }) => (
+                  <>
+                    <Icon className="text-base shrink-0" />
+                    <span className="truncate">{item.label}</span>
+                    {item.hasAlert && lowStockCount > 0 && (
+                      <span
+                        className={`ml-auto rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                          isActive
+                            ? "bg-white text-[#E53E3E]"
+                            : "bg-red-100 text-red-700"
+                        }`}
+                      >
+                        {lowStockCount}
+                      </span>
+                    )}
+                  </>
+                )}
               </NavLink>
             );
           })}
