@@ -12,6 +12,7 @@ import { useCart } from "../hooks/useCart";
 import { useWishlist } from "../hooks/useWishlist";
 import { useCatalog } from "../hooks/useCatalog";
 import { useCurrency } from "../hooks/useCurrency";
+import { useAuth } from "../hooks/useAuth";
 import VirtualTryOnModal from "../components/VirtualTryOnModal";
 
 import {
@@ -28,10 +29,11 @@ import { IoIosArrowForward } from "react-icons/io";
 const ProductDetails = () => {
   const { slug } = useParams();
   const navigate = useNavigate();
-  const { products, loading, error, retry } = useCatalog();
+  const { products, loading, error, retry, userReviews, reviewOverrides, deletedReviewIds, addReview } = useCatalog();
   const { addToCart } = useCart();
   const { isInWishlist, toggleWishlist } = useWishlist();
   const { formatPrice: formatCurrency } = useCurrency();
+  const { user } = useAuth();
   const lenis = useLenis();
   const previousSlug = useRef(slug);
 
@@ -43,6 +45,10 @@ const ProductDetails = () => {
   const [quantity, setQuantity] = useState(1);
   const [activeTab, setActiveTab] = useState("description"); // 'description' | 'additional' | 'reviews'
   const [isTryOnOpen, setIsTryOnOpen] = useState(false);
+  const [reviewName, setReviewName] = useState("");
+  const [reviewRating, setReviewRating] = useState(5);
+  const [reviewComment, setReviewComment] = useState("");
+  const [reviewSubmitted, setReviewSubmitted] = useState(false);
 
   // Reset component state when navigating between products
   useEffect(() => {
@@ -460,7 +466,49 @@ const ProductDetails = () => {
               </div>
             )}
 
-            {activeTab === "reviews" && (
+            {activeTab === "reviews" && (() => {
+              const customProductReviews = (userReviews || [])
+                .filter((r) => r.productId === product.id && (r.status || "approved") === "approved")
+                .map((r) => ({
+                  id: r.id,
+                  reviewerName: r.reviewerName,
+                  rating: r.rating,
+                  comment: r.comment,
+                  date: r.createdAt,
+                }));
+
+              const seedProductReviews = (product.reviews || [])
+                .map((r, idx) => ({
+                  ...r,
+                  id: `seed-${product.id}-${idx}`,
+                }))
+                .filter(
+                  (r) =>
+                    !deletedReviewIds?.includes(r.id) &&
+                    (reviewOverrides?.[r.id] || "approved") === "approved"
+                );
+
+              const visibleReviews = [...customProductReviews, ...seedProductReviews];
+
+              const handleSubmitReview = (e) => {
+                e.preventDefault();
+                if (!reviewComment.trim()) return;
+                addReview({
+                  productId: product.id,
+                  productTitle: product.title,
+                  reviewerName: reviewName.trim() || user?.name || "Verified Buyer",
+                  reviewerEmail: user?.email || "",
+                  rating: reviewRating,
+                  comment: reviewComment.trim(),
+                });
+                setReviewComment("");
+                setReviewName("");
+                setReviewRating(5);
+                setReviewSubmitted(true);
+                setTimeout(() => setReviewSubmitted(false), 3000);
+              };
+
+              return (
               <div className="max-w-3xl space-y-6">
                 <div className="flex items-center gap-4 bg-gray-50 p-6 rounded-md">
                   <div>
@@ -469,14 +517,55 @@ const ProductDetails = () => {
                     <Rating value={product.rating} showCount={false} className="mt-1" />
                   </div>
                   <div className="border-l border-gray-200 pl-4 text-xs text-[#74787C]">
-                    Based on {product.reviewCount} verified customer ratings and reviews.
+                    Based on {product.reviewCount + customProductReviews.length} verified customer ratings and reviews.
                   </div>
                 </div>
 
+                {/* Write a Review Form */}
+                <form onSubmit={handleSubmitReview} className="bg-white border border-gray-200 rounded-md p-5 space-y-3">
+                  <h4 className="text-sm font-bold text-[#1A1A1A]">Write a Customer Review</h4>
+                  {reviewSubmitted && (
+                    <p className="text-xs font-semibold text-emerald-600 bg-emerald-50 px-3 py-2 rounded">
+                      Thank you! Your review has been published.
+                    </p>
+                  )}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <input
+                      type="text"
+                      placeholder={user?.name || "Your Name"}
+                      value={reviewName}
+                      onChange={(e) => setReviewName(e.target.value)}
+                      className="text-xs p-2.5 border border-gray-200 rounded outline-none focus:border-[#1A1A1A]"
+                    />
+                    <select
+                      value={reviewRating}
+                      onChange={(e) => setReviewRating(Number(e.target.value))}
+                      className="text-xs p-2.5 border border-gray-200 rounded outline-none focus:border-[#1A1A1A]"
+                    >
+                      <option value={5}>5 Stars - Excellent</option>
+                      <option value={4}>4 Stars - Very Good</option>
+                      <option value={3}>3 Stars - Average</option>
+                      <option value={2}>2 Stars - Fair</option>
+                      <option value={1}>1 Star - Poor</option>
+                    </select>
+                  </div>
+                  <textarea
+                    rows={3}
+                    required
+                    placeholder="Share your thoughts on this product..."
+                    value={reviewComment}
+                    onChange={(e) => setReviewComment(e.target.value)}
+                    className="w-full text-xs p-2.5 border border-gray-200 rounded outline-none focus:border-[#1A1A1A]"
+                  />
+                  <Button type="submit" variant="primary" size="sm">
+                    Submit Review
+                  </Button>
+                </form>
+
                 <div className="space-y-4 divide-y divide-gray-100">
-                  {product.reviews && product.reviews.length > 0 ? (
-                    product.reviews.map((rev, index) => (
-                      <div key={index} className="pt-4">
+                  {visibleReviews.length > 0 ? (
+                    visibleReviews.map((rev, index) => (
+                      <div key={rev.id || index} className="pt-4">
                         <div className="flex items-center justify-between mb-1">
                           <span className="font-semibold text-sm text-[#1A1A1A]">
                             {rev.reviewerName || "Verified Buyer"}
@@ -492,32 +581,14 @@ const ProductDetails = () => {
                       </div>
                     ))
                   ) : (
-                    <div className="pt-4 space-y-4">
-                      <div>
-                        <div className="flex items-center justify-between mb-1">
-                          <span className="font-semibold text-sm text-[#1A1A1A]">Jessica M.</span>
-                          <span className="text-xs text-gray-400">Verified Buyer &bull; 2 weeks ago</span>
-                        </div>
-                        <Rating value={5} showCount={false} size="xs" className="mb-2" />
-                        <p className="text-xs text-gray-600">
-                          Exceptional craftsmanship! The fit is true to size and the fabric feels like pure luxury. Delivery arrived in 3 days.
-                        </p>
-                      </div>
-                      <div className="pt-4 border-t border-gray-100">
-                        <div className="flex items-center justify-between mb-1">
-                          <span className="font-semibold text-sm text-[#1A1A1A]">David R.</span>
-                          <span className="text-xs text-gray-400">Verified Buyer &bull; 1 month ago</span>
-                        </div>
-                        <Rating value={5} showCount={false} size="xs" className="mb-2" />
-                        <p className="text-xs text-gray-600">
-                          Top notch quality. Highly recommended for formal occasions or daily stylish wear.
-                        </p>
-                      </div>
-                    </div>
+                    <p className="pt-4 text-xs text-gray-500">
+                      No approved reviews yet for this product. Be the first to share a review!
+                    </p>
                   )}
                 </div>
               </div>
-            )}
+              );
+            })()}
           </div>
         </div>
 
