@@ -1,0 +1,25 @@
+.stage { position: relative; width: 328px; height: 248px; max-width: 100%; margin: 36px auto 0; }
+.robot { position: absolute; left: 50%; top: 0; width: 200px; height: 172px; transform: translateX(-50%); transform-origin: 50% 80%; transition: transform .3s ease; }
+.typing { transition: transform .2s ease; }
+.head { position: absolute; inset: 0; overflow: hidden; border: 1px solid #fff; border-radius: 74px; background: radial-gradient(ellipse at 28% 12%,#fff 0%,#fff 20%,#f2f2f5 55%,#dcdce2 100%); box-shadow: inset 0 3px 9px #fff, inset 0 -12px 20px #a9a6a040, 0 18px 24px #13131322; }
+.bezel { position: absolute; left: 17px; right: 17px; top: 24px; height: 124px; overflow: hidden; border: 1px solid #48494b; border-radius: 40px; background: linear-gradient(145deg,#2a2b2e,#111214 78%); box-shadow: inset 0 6px 12px #000b, inset 0 1px #ffffff2e; }
+.reflection { position: absolute; left: 8px; top: 3px; width: 100px; height: 28px; border-top: 1px solid #ffffff40; border-radius: 50%; transform: rotate(-12deg); }
+.ears { position: absolute; top: 68px; width: 28px; height: 46px; border: 1px solid #d2d1cf; border-radius: 15px; background: linear-gradient(90deg,#cbc9c4,#fff 48%,#d7d5d0); box-shadow: 0 4px 10px #0002; }
+.earLeft { left: -12px; }.earRight { right: -12px; }
+.earLight { position: absolute; top: 11px; left: 10px; width: 7px; height: 20px; border-radius: 8px; background: #8ff0c2; box-shadow: 0 0 8px #8ff0c2; }
+.antenna { position: absolute; left: 50%; top: -26px; width: 5px; height: 38px; border-radius: 5px; background: linear-gradient(90deg,#c8c7c4,#fff,#c9c8c5); transform: translateX(-50%) rotate(var(--spring-angle,0deg)); transform-origin: 50% 100%; }
+.antennaBall { position: absolute; left: 50%; top: -34px; width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 30% 25%,#fff,#e9e8e5 64%,#b9b7b2); box-shadow: 0 0 0 4px #fff3, 0 3px 8px #0003; transform: translateX(-50%); }
+.canvases { position: absolute; inset: 0; display: grid; place-items: center; }
+.canvases canvas { position: absolute; width: 164px; height: 124px; }
+.stage:after { content:""; position:absolute; z-index:1; top:170px; left:12%; width:76%; height:1px; background:linear-gradient(90deg,transparent,#aaa79f99 12%,#fff 50%,#aaa79f99 88%,transparent); box-shadow:0 2px 5px #4b49431c; }
+.hands { position: absolute; z-index: 20; left: 50%; top: 155px; display: flex; width: 156px; justify-content: space-between; transform: translateX(-50%); }
+.hand { position:relative; width: 48px; height: 32px; border: 1px solid #e4e3e0; border-radius: 24px; background: radial-gradient(ellipse at 30% 18%,#fff,#f8f7f5 58%,#d9d7d2); box-shadow: 0 6px 14px -2px rgba(21,21,21,.18), 0 2px 4px rgba(21,21,21,.12), inset 0 2px 4px #fff; transition: transform .35s ease; }
+.hand:after { content:""; position:absolute; top:5px; left:50%; width:1px; height:12px; background:linear-gradient(transparent,#c7c5c0aa,transparent); box-shadow:2px 0 1px #fff; }
+.privacy .robot { transform: translate(-50%,10px); }.privacy .handLeft { transform: translateY(-82px) rotate(-8deg); }.privacy .handRight { transform: translateY(-82px) rotate(8deg); }.peek .handRight { transform: translate(24px,-82px) rotate(25deg); }
+.error .robot { animation: shake .16s ease-in-out 4; }.error .antennaBall,.error .earLight { background:#e5484d;box-shadow:0 0 12px #e5484d; }
+.success .robot { animation: joy .45s ease-in-out 2; }.loading .robot { animation: bob .8s ease-in-out infinite; }.loading .canvases { animation: spin 1.6s linear infinite; }
+.sleepy .robot { transform:translate(-50%,24px); }
+.success .antennaBall,.success .earLight { background:#10b981;box-shadow:0 0 12px #10b981; }.antennaBall,.earLight { transition:background .25s,box-shadow .25s; }
+@keyframes shake {25%{margin-left:-6px}75%{margin-left:6px}}@keyframes joy {50%{transform:translate(-50%,-12px) scale(1.03)}}@keyframes bob {50%{transform:translate(-50%,4px)}}@keyframes spin{to{rotate:360deg}}
+@media(max-width:400px){.stage{transform:scale(.78);transform-origin:top center;margin-bottom:-48px}}
+@media(prefers-reduced-motion:reduce){.robot,.hand{animation:none!important;transition:none}}
