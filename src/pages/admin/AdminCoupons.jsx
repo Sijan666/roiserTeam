@@ -84,16 +84,16 @@ export const AdminCoupons = () => {
 
       {/* Coupons Table */}
       <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm">
-        <div className="overflow-x-auto">
+        <div className="max-h-[calc(100vh-280px)] overflow-auto overscroll-contain">
           <table className="w-full text-left text-xs">
-            <thead>
+            <thead className="sticky top-0 z-10 bg-[#F6F6F6] shadow-[0_1px_0_#E5E5E5]">
               <tr className="border-b border-gray-100 text-[11px] font-semibold uppercase tracking-wider text-gray-400">
-                <th className="pb-3">Promo Code</th>
+                <th className="sticky left-0 z-20 bg-[#F6F6F6] pb-3">Promo Code</th>
                 <th className="pb-3">Discount Rate</th>
                 <th className="pb-3">Min Order</th>
                 <th className="pb-3">Description</th>
                 <th className="pb-3">Status</th>
-                <th className="pb-3 text-right">Actions</th>
+                <th className="sticky right-0 z-20 bg-[#F6F6F6] pb-3 text-right">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-50">
@@ -101,7 +101,7 @@ export const AdminCoupons = () => {
                 const percent = Math.round(coupon.discountRate * 100);
                 return (
                   <tr key={coupon.id} className="hover:bg-gray-50">
-                    <td className="py-3.5">
+                    <td className="sticky left-0 z-[1] bg-white py-3.5">
                       <div className="flex items-center gap-2">
                         <span className="flex items-center gap-1.5 rounded-md border border-red-200 bg-red-50 px-2.5 py-1 font-mono text-xs font-bold text-[#E53E3E]">
                           <FiTag className="text-xs" />
@@ -139,7 +139,7 @@ export const AdminCoupons = () => {
                         <span>{coupon.isActive !== false ? "Active" : "Disabled"}</span>
                       </button>
                     </td>
-                    <td className="py-3.5 text-right">
+                    <td className="sticky right-0 z-[1] bg-white py-3.5 text-right">
                       <button
                         type="button"
                         onClick={() => handleDelete(coupon.id, coupon.code)}

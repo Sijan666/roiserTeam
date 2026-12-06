@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from "react";
-import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
+import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import {
   FiGrid,
   FiShoppingBag,
@@ -34,6 +34,7 @@ const navItems = [
 export const AdminLayout = () => {
   const { user, logout } = useAuth();
   const { products } = useCatalog();
+  const { pathname } = useLocation();
   const navigate = useNavigate();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -49,9 +50,12 @@ export const AdminLayout = () => {
   };
 
   const closeSidebar = () => setIsMobileMenuOpen(false);
+  const activeSectionLabel = navItems.find((item) =>
+    item.end ? pathname === item.to : pathname === item.to || pathname.startsWith(`${item.to}/`)
+  )?.label || "Admin Control Center";
 
   return (
-    <div className="flex min-h-screen bg-gray-50 font-sans text-gray-900">
+    <div className="flex min-h-screen overflow-x-clip bg-[#FAFAFA] font-sans text-[#1A1A1A]">
       {/* Mobile Backdrop */}
       {isMobileMenuOpen && (
         <div
@@ -66,7 +70,7 @@ export const AdminLayout = () => {
 
       {/* Sidebar (Desktop sticky, Mobile drawer) */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-gray-200 bg-white transition-transform duration-300 ease-in-out lg:static lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col justify-between border-r border-[#E5E5E5] bg-white transition-transform duration-300 ease-in-out lg:sticky lg:top-0 lg:h-screen lg:shrink-0 lg:overflow-hidden lg:translate-x-0 ${
           isMobileMenuOpen ? "translate-x-0 shadow-2xl" : "-translate-x-full"
         }`}
       >
@@ -91,7 +95,7 @@ export const AdminLayout = () => {
         </div>
 
         {/* Navigation */}
-        <div className="flex-1 space-y-1 overflow-y-auto px-4 py-5">
+        <div className="min-h-0 flex-1 space-y-1 overflow-y-auto px-4 py-5 lg:overflow-hidden">
           <div className="mb-2 px-3 text-[11px] font-bold uppercase tracking-wider text-gray-400">
             Store Management
           </div>
@@ -173,9 +177,9 @@ export const AdminLayout = () => {
       </aside>
 
       {/* Main Content Area */}
-      <div className="flex flex-1 flex-col min-w-0 overflow-hidden">
+      <div className="flex min-w-0 flex-1 flex-col overflow-x-clip">
         {/* Top Navbar */}
-        <header className="flex h-16 shrink-0 items-center justify-between border-b border-gray-200 bg-white px-4 sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-40 flex h-16 shrink-0 items-center justify-between border-b border-[#E5E5E5]/80 bg-[#FAFAFA]/95 px-4 backdrop-blur-md sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
             <button
               type="button"
@@ -186,7 +190,7 @@ export const AdminLayout = () => {
               <FiMenu className="text-xl" />
             </button>
             <span className="text-xs sm:text-sm font-medium text-gray-600">
-              Admin Control Center
+              {activeSectionLabel}
             </span>
           </div>
           <div className="flex items-center gap-2 sm:gap-4">
@@ -199,8 +203,35 @@ export const AdminLayout = () => {
           </div>
         </header>
 
+        <nav
+          aria-label="Dashboard sections"
+          className="sticky top-16 z-30 -mb-px flex gap-1 overflow-x-auto border-b border-[#E5E5E5]/80 bg-[#FAFAFA]/95 px-3 py-2 backdrop-blur-md lg:hidden"
+        >
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            return (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.end}
+                onClick={closeSidebar}
+                className={({ isActive }) =>
+                  `inline-flex shrink-0 items-center gap-2 rounded-full px-3 py-2 text-xs font-semibold transition-colors ${
+                    isActive
+                      ? "bg-[#1A1A1A] text-white"
+                      : "text-[#74787C] hover:bg-white hover:text-[#1A1A1A]"
+                  }`
+                }
+              >
+                <Icon aria-hidden="true" />
+                {item.label}
+              </NavLink>
+            );
+          })}
+        </nav>
+
         {/* Page Content */}
-        <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
+        <main className="min-w-0 flex-1 p-4 sm:p-6 lg:p-8">
           <div className="mx-auto max-w-7xl">
             <Outlet />
           </div>

@@ -25,7 +25,7 @@ const CustomTooltip = ({ active, payload, label, formatPrice }) => {
     const aov = data.orderCount > 0 ? data.revenue / data.orderCount : 0;
 
     return (
-      <div className="rounded-xl border border-gray-700/60 bg-gray-900/95 p-3.5 text-xs text-white shadow-2xl backdrop-blur-md">
+      <div className="rounded-2xl border border-[#1A1A1A] bg-[#1A1A1A] p-3.5 text-xs text-white shadow-xl">
         <div className="flex items-center justify-between gap-4 border-b border-gray-800 pb-2">
           <span className="font-semibold text-gray-200">{data.date || label}</span>
           <span className="rounded bg-red-500/20 px-1.5 py-0.5 text-[10px] font-bold text-red-400">
@@ -36,7 +36,7 @@ const CustomTooltip = ({ active, payload, label, formatPrice }) => {
         <div className="mt-2 space-y-1.5">
           <div className="flex items-center justify-between gap-4">
             <span className="text-gray-400">Revenue:</span>
-            <span className="font-mono text-sm font-bold text-emerald-400">
+            <span className="font-mono text-sm font-bold text-white">
               {formatPrice(data.revenue)}
             </span>
           </div>
@@ -51,7 +51,7 @@ const CustomTooltip = ({ active, payload, label, formatPrice }) => {
           {data.orderCount > 0 && (
             <div className="flex items-center justify-between gap-4 pt-1 border-t border-gray-800/80 text-[11px]">
               <span className="text-gray-400">Avg Order Value:</span>
-              <span className="font-semibold text-blue-300">{formatPrice(aov)}</span>
+              <span className="font-semibold text-white">{formatPrice(aov)}</span>
             </div>
           )}
         </div>
@@ -101,7 +101,7 @@ export const SalesAnalyticsChart = ({
   }, [salesChartData]);
 
   return (
-    <div className="rounded-2xl border border-gray-100 bg-white p-5 sm:p-6 shadow-sm">
+    <div className="rounded-3xl border border-[#E5E5E5] bg-white p-5 shadow-sm sm:p-6">
       {/* Chart Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-gray-100 pb-4">
         <div>
@@ -202,9 +202,9 @@ export const SalesAnalyticsChart = ({
 
         <div className="rounded-xl border border-gray-100 bg-gray-50/70 p-3">
           <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400 flex items-center gap-1">
-            <FiZap className="text-amber-500 text-[11px]" /> Peak Day
+            <FiZap className="text-[#E53E3E] text-[11px]" /> Peak Day
           </span>
-          <p className="mt-0.5 text-base font-bold text-amber-700 font-mono">
+          <p className="mt-0.5 text-base font-bold text-[#1A1A1A] font-mono">
             {periodStats.peakDay.revenue > 0
               ? `${periodStats.peakDay.label} (${formatPrice(periodStats.peakDay.revenue)})`
               : "No Orders"}
@@ -213,9 +213,9 @@ export const SalesAnalyticsChart = ({
 
         <div className="rounded-xl border border-gray-100 bg-gray-50/70 p-3">
           <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400 flex items-center gap-1">
-            <FiShoppingBag className="text-blue-500 text-[11px]" /> Total Orders
+            <FiShoppingBag className="text-[#74787C] text-[11px]" /> Total Orders
           </span>
-          <p className="mt-0.5 text-base font-bold text-blue-700 font-mono">
+          <p className="mt-0.5 text-base font-bold text-[#1A1A1A] font-mono">
             {periodStats.totalOrders} Units
           </p>
         </div>

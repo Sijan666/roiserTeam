@@ -3,17 +3,17 @@ import { ResponsiveContainer, PieChart, Pie, Cell, Tooltip } from "recharts";
 import { FiPieChart } from "react-icons/fi";
 import { useCurrency } from "../../hooks/useCurrency";
 
-const DONUT_COLORS = ["#E53E3E", "#3B82F6", "#10B981", "#F59E0B", "#8B5CF6", "#EC4899"];
+const DONUT_COLORS = ["#E53E3E", "#1A1A1A", "#74787C", "#B8B8B8", "#E7A5A5", "#D9D9D9"];
 
 const CategoryTooltip = ({ active, payload, formatPrice }) => {
   if (active && payload && payload.length) {
     const data = payload[0].payload;
     return (
-      <div className="rounded-xl border border-gray-700/60 bg-gray-900/95 p-3 text-xs text-white shadow-xl backdrop-blur-md">
+      <div className="rounded-2xl border border-[#1A1A1A] bg-[#1A1A1A] p-3 text-xs text-white shadow-xl">
         <p className="font-bold text-gray-200 capitalize">{data.name}</p>
         <div className="mt-1 flex items-center justify-between gap-4">
           <span className="text-gray-400">Share:</span>
-          <span className="font-bold text-emerald-400">{data.percent}%</span>
+          <span className="font-bold text-white">{data.percent}%</span>
         </div>
         <div className="flex items-center justify-between gap-4">
           <span className="text-gray-400">Sales Volume:</span>
@@ -31,7 +31,7 @@ export const CategoryDonutChart = ({ categoryBreakdown }) => {
   const totalValue = categoryBreakdown.reduce((acc, curr) => acc + (curr.value || 0), 0);
 
   return (
-    <div className="rounded-2xl border border-gray-100 bg-white p-5 sm:p-6 shadow-sm flex flex-col justify-between">
+    <div className="rounded-3xl border border-[#E5E5E5] bg-white p-5 shadow-sm flex flex-col justify-between sm:p-6">
       <div>
         {/* Header */}
         <div className="flex items-center gap-2 border-b border-gray-100 pb-4">

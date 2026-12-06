@@ -353,7 +353,7 @@ export const AdminInventory = () => {
 
       {/* Batch Restock Toolbar (Active when items are checked) */}
       {selectedIds.length > 0 && (
-        <div className="sticky top-4 z-20 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-blue-200 bg-blue-50/95 p-4 shadow-lg backdrop-blur-md">
+        <div className="sticky top-[120px] z-20 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-blue-200 bg-blue-50/95 p-4 shadow-lg backdrop-blur-md lg:top-20">
           <div className="flex items-center gap-3">
             <span className="flex h-7 w-7 items-center justify-center rounded-full bg-blue-600 text-xs font-bold text-white">
               {selectedIds.length}
@@ -524,7 +524,7 @@ export const AdminInventory = () => {
       </div>
 
       {/* Inventory Table */}
-      <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xs">
+      <div className="rounded-2xl border border-gray-200 bg-white shadow-2xs">
         {loading ? (
           <div className="py-20 text-center text-sm text-gray-500">
             Loading warehouse catalog...
@@ -551,11 +551,11 @@ export const AdminInventory = () => {
             </button>
           </div>
         ) : (
-          <div className="overflow-x-auto">
+          <div className="max-h-[calc(100vh-320px)] overflow-auto overscroll-contain">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-gray-100 bg-gray-50/75 text-[11px] font-bold uppercase tracking-wider text-gray-500">
+              <thead className="sticky top-0 z-10 border-b border-[#E5E5E5] bg-[#F6F6F6] text-[11px] font-bold uppercase tracking-wider text-[#74787C] shadow-[0_1px_0_#E5E5E5]">
                 <tr>
-                  <th className="py-3.5 pl-4 pr-2 w-10">
+                  <th className="sticky left-0 z-20 bg-[#F6F6F6] py-3.5 pl-4 pr-2 w-10">
                     <input
                       type="checkbox"
                       aria-label="Select all products"
@@ -572,7 +572,7 @@ export const AdminInventory = () => {
                   <th className="py-3.5 px-3">Price</th>
                   <th className="py-3.5 px-3">Stock Level & Status</th>
                   <th className="py-3.5 px-3">Inventory Value</th>
-                  <th className="py-3.5 px-4 text-right">Quick Restock Actions</th>
+                  <th className="sticky right-0 z-20 bg-[#F6F6F6] py-3.5 px-4 text-right">Quick Restock Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100">
@@ -687,7 +687,7 @@ export const AdminInventory = () => {
                       </td>
 
                       {/* Quick Restock Actions */}
-                      <td className="py-3 px-4 text-right">
+                      <td className="sticky right-0 z-[1] bg-white py-3 px-4 text-right">
                         <div className="flex items-center justify-end gap-1.5">
                           {/* Quick +5 */}
                           <button

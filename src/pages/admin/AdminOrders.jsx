@@ -200,17 +200,17 @@ export const AdminOrders = () => {
       {/* Orders Table */}
       <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm">
         {filteredOrders.length > 0 ? (
-          <div className="overflow-x-auto">
+          <div className="max-h-[calc(100vh-280px)] overflow-auto overscroll-contain">
             <table className="w-full text-left text-xs">
-              <thead>
+              <thead className="sticky top-0 z-10 bg-[#F6F6F6] shadow-[0_1px_0_#E5E5E5]">
                 <tr className="border-b border-gray-100 text-[11px] font-semibold uppercase tracking-wider text-gray-400">
-                  <th className="pb-3">Order</th>
+                  <th className="sticky left-0 z-20 bg-[#F6F6F6] pb-3">Order</th>
                   <th className="pb-3">Date</th>
                   <th className="pb-3">Customer</th>
                   <th className="pb-3">Payment</th>
                   <th className="pb-3">Total</th>
                   <th className="pb-3">Status</th>
-                  <th className="pb-3 text-right">Actions</th>
+                  <th className="sticky right-0 z-20 bg-[#F6F6F6] pb-3 text-right">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-50">
@@ -224,7 +224,7 @@ export const AdminOrders = () => {
 
                   return (
                     <tr key={orderId} className="hover:bg-gray-50">
-                      <td className="py-3.5">
+                      <td className="sticky left-0 z-[1] bg-white py-3.5">
                         <span className="font-bold text-gray-900">{orderId}</span>
                         {trackingNumber ? (
                           <div className="mt-0.5">
@@ -275,7 +275,7 @@ export const AdminOrders = () => {
                           <option value="Cancelled">Cancelled</option>
                         </select>
                       </td>
-                      <td className="py-3.5 text-right">
+                      <td className="sticky right-0 z-[1] bg-white py-3.5 text-right">
                         <div className="flex items-center justify-end gap-1.5">
                           <button
                             type="button"
