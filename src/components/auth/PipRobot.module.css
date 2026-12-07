@@ -21,5 +21,32 @@
 .sleepy .robot { transform:translate(-50%,24px); }
 .success .antennaBall,.success .earLight { background:#10b981;box-shadow:0 0 12px #10b981; }.antennaBall,.earLight { transition:background .25s,box-shadow .25s; }
 @keyframes shake {25%{margin-left:-6px}75%{margin-left:6px}}@keyframes joy {50%{transform:translate(-50%,-12px) scale(1.03)}}@keyframes bob {50%{transform:translate(-50%,4px)}}@keyframes spin{to{rotate:360deg}}
-@media(max-width:400px){.stage{transform:scale(.78);transform-origin:top center;margin-bottom:-48px}}
+@media(max-width:359px){.stage{width:100%;max-width:100%;transform:scale(.78);transform-origin:top center;margin-top:28px;margin-bottom:-48px}}
 @media(prefers-reduced-motion:reduce){.robot,.hand{animation:none!important;transition:none}}
+
+.compact { width:100%; height:136px; max-width:328px; margin:0 auto; transform:none; }
+.compact:after { top:calc(100% - 1px); }
+.compact .robot { top:40px; transform:translateX(-50%) scale(.58); transform-origin:50% 0; }
+.compact .hands { top:calc(100% - 14px); z-index:30; transform:translateX(-50%) scale(.78); transform-origin:50% 0; }
+.compact.privacy .robot { transform:translate(-50%,10px) scale(.58); }
+.compact.sleepy .robot { transform:translate(-50%,24px) scale(.58); }
+.compact.privacy .handLeft { transform:translateY(-54px) rotate(-8deg); }
+.compact.privacy .handRight { transform:translateY(-54px) rotate(8deg); }
+.compact.peek .handRight { transform:translate(18px,-54px) rotate(25deg); }
+.compact.success .robot { animation:compactJoy .45s ease-in-out 2; }
+.compact.loading .robot { animation:compactBob .8s ease-in-out infinite; }
+@keyframes compactJoy {50%{transform:translate(-50%,-12px) scale(.6)}}
+@keyframes compactBob {50%{transform:translate(-50%,4px) scale(.58)}}
+
+@media(min-width:640px) and (max-width:1023px){
+  .compact { height:156px; }
+  .compact .robot { top:44px; transform:translateX(-50%) scale(.68); }
+  .compact .hands { top:calc(100% - 14px); transform:translateX(-50%) scale(.88); }
+  .compact.privacy .robot { transform:translate(-50%,10px) scale(.68); }
+  .compact.sleepy .robot { transform:translate(-50%,24px) scale(.68); }
+  .compact.privacy .handLeft { transform:translateY(-64px) rotate(-8deg); }
+  .compact.privacy .handRight { transform:translateY(-64px) rotate(8deg); }
+  .compact.peek .handRight { transform:translate(20px,-64px) rotate(25deg); }
+  @keyframes compactJoy {50%{transform:translate(-50%,-12px) scale(.7)}}
+  @keyframes compactBob {50%{transform:translate(-50%,4px) scale(.68)}}
+}

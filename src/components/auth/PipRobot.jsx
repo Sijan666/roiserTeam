@@ -4,7 +4,7 @@ import { drawLED } from "./pipLed";
 
 const moodEyes = { idle: "idle", typing: "read", hover: "star", error: "cross", success: "heart", loading: "load", privacy: "shy", sleepy: "sleepy" };
 
-const PipRobot = ({ mood = "idle", passwordFocused = false, passwordVisible = false, gaze = 0 }) => {
+const PipRobot = ({ mood = "idle", passwordFocused = false, passwordVisible = false, gaze = 0, compact = false }) => {
   const sharpCanvas = useRef(null);
   const glowCanvas = useRef(null);
   const antennaRef = useRef(null);
@@ -80,7 +80,7 @@ const PipRobot = ({ mood = "idle", passwordFocused = false, passwordVisible = fa
     return () => cancelAnimationFrame(frame);
   }, [mood, passwordFocused, gaze]);
 
-  return <div className={`${styles.stage} ${mood === "error" ? styles.error : ""} ${mood === "success" ? styles.success : ""} ${mood === "loading" ? styles.loading : ""} ${dozing ? styles.sleepy : ""} ${passwordFocused ? styles.privacy : ""} ${passwordVisible ? styles.peek : ""}`} style={{ "--gaze": gaze }} aria-label="Pip, Roiser's animated shopping companion" role="img">
+  return <div className={`${styles.stage} ${compact ? styles.compact : ""} ${mood === "error" ? styles.error : ""} ${mood === "success" ? styles.success : ""} ${mood === "loading" ? styles.loading : ""} ${dozing ? styles.sleepy : ""} ${passwordFocused ? styles.privacy : ""} ${passwordVisible ? styles.peek : ""}`} style={{ "--gaze": gaze }} aria-label="Pip, Roiser's animated shopping companion" role="img">
     <div className={`${styles.robot} ${mood === "typing" ? styles.typing : ""}`}>
       <div ref={antennaRef} className={styles.antenna}><i className={styles.antennaBall} /></div>
       <div className={`${styles.ears} ${styles.earLeft}`}><i className={styles.earLight} /></div><div className={`${styles.ears} ${styles.earRight}`}><i className={styles.earLight} /></div>
