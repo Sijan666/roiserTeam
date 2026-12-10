@@ -16,13 +16,13 @@ const BrandMarquee = ({ products }) => {
     >
       <Container>
         <div className="mx-auto mb-10 max-w-2xl text-center md:mb-12">
-          <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.3em] text-[#E53E3E]">
+          <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.3em] text-[#C53030]">
             The Roiser brand edit
           </p>
           <h2 className="text-2xl font-semibold tracking-tight text-[#1A1A1A] sm:text-3xl">
             Partnered With World-Class Brands
           </h2>
-          <p className="mx-auto mt-3 max-w-lg text-sm leading-6 text-[#74787C]">
+          <p className="mx-auto mt-3 max-w-lg text-sm leading-6 text-[#595D62]">
             Iconic names and modern favorites, thoughtfully selected for your wardrobe.
           </p>
         </div>
@@ -42,7 +42,7 @@ const BrandMarquee = ({ products }) => {
                     role="listitem"
                   >
                     {brand}
-                    <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 bg-[#E53E3E]" />
+                    <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 bg-[#C53030]" />
                   </span>
                 ))}
               </div>

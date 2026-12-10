@@ -37,7 +37,7 @@ const promoCards = [
 
 const cardThemes = {
   red: {
-    card: "border-transparent bg-linear-to-br from-[#E53E3E] to-[#C42B2B] text-white",
+    card: "border-transparent bg-linear-to-br from-[#C53030] to-[#C42B2B] text-white",
     badge: "bg-white/15 text-white",
     copy: "text-white/75",
     decoration: "border-white/20 bg-white/10",
@@ -47,18 +47,18 @@ const cardThemes = {
   neutral: {
     card: "border-[#EEE8E2] bg-white text-[#1A1A1A]",
     badge: "bg-[#F8F5F1] text-[#1A1A1A]",
-    copy: "text-[#74787C]",
+    copy: "text-[#595D62]",
     decoration: "border-[#E8E2DD] bg-[#F8F5F1]",
-    number: "text-[#E53E3E]/15",
-    action: "border-[#E8E2DD] text-[#1A1A1A] hover:border-[#E53E3E] hover:text-[#E53E3E]",
+    number: "text-[#C53030]/15",
+    action: "border-[#E8E2DD] text-[#1A1A1A] hover:border-[#E53E3E] hover:text-[#C53030]",
   },
   blush: {
     card: "border-[#F0DAD7] bg-[#FFF1EF] text-[#1A1A1A]",
     badge: "bg-white text-[#C42B2B]",
     copy: "text-[#5F5B57]",
     decoration: "border-[#EFCFCA] bg-white/60",
-    number: "text-[#E53E3E]/15",
-    action: "border-[#EFCFCA] text-[#1A1A1A] hover:border-[#E53E3E] hover:text-[#E53E3E]",
+    number: "text-[#C53030]/15",
+    action: "border-[#EFCFCA] text-[#1A1A1A] hover:border-[#E53E3E] hover:text-[#C53030]",
   },
 };
 
@@ -67,21 +67,21 @@ const SeasonalPromoCards = () => (
     <Container>
       <div className="mb-7 flex flex-col gap-5 border-b border-[#EEE8E2] pb-6 sm:mb-8 sm:flex-row sm:items-end sm:justify-between">
         <div className="max-w-2xl">
-          <p className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.24em] text-[#E53E3E] sm:text-xs">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#E53E3E]" />
+          <p className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.24em] text-[#C53030] sm:text-xs">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#C53030]" />
             The seasonal edit
           </p>
           <h2 className="mt-2 font-serif text-3xl font-semibold leading-tight tracking-[-0.02em] text-[#1A1A1A] sm:text-4xl">
             A little something for every style.
           </h2>
-          <p className="mt-2 max-w-xl text-sm leading-6 text-[#74787C]">
+          <p className="mt-2 max-w-xl text-sm leading-6 text-[#595D62]">
             Discover considered pieces, special moments, and details worth keeping.
           </p>
         </div>
 
         <Link
           to="/shop"
-          className="inline-flex min-h-11 shrink-0 items-center gap-2 text-sm font-semibold text-[#1A1A1A] transition-colors hover:text-[#E53E3E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E53E3E]"
+          className="inline-flex min-h-11 shrink-0 items-center gap-2 text-sm font-semibold text-[#1A1A1A] transition-colors hover:text-[#C53030] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E53E3E]"
         >
           Browse the collection
           <FaArrowRight className="text-xs" />

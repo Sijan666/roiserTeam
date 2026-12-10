@@ -22,7 +22,7 @@ const focusRed =
 
 const ArrowDot = ({ className = "" }) => (
   <span
-    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#E53E3E] text-white transition-transform duration-300 group-hover:translate-x-1 ${className}`}
+    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#C53030] text-white transition-transform duration-300 group-hover:translate-x-1 ${className}`}
   >
     <FaArrowRight className="text-[11px]" />
   </span>
@@ -45,7 +45,7 @@ const HomeHero = ({ categories = [] }) => {
         <div className="grid grid-cols-1 gap-4 lg:h-150 lg:grid-cols-12 xl:h-160">
           {/* ---------- brand tile ---------- */}
           <div
-            className={`hero-tile-in relative flex flex-col justify-between overflow-hidden rounded-[1.75rem] bg-linear-to-br from-[#E53E3E] to-[#C42B2B] p-7 text-white sm:p-10 xl:p-12 ${
+            className={`hero-tile-in relative flex flex-col justify-between overflow-hidden rounded-[1.75rem] bg-linear-to-br from-[#C53030] to-[#C42B2B] p-7 text-white sm:p-10 xl:p-12 ${
               featured ? "lg:col-span-5" : "lg:col-span-12"
             }`}
           >
@@ -114,6 +114,11 @@ const HomeHero = ({ categories = [] }) => {
                   <img
                     src={featured.image}
                     alt={featured.name}
+                    width="900"
+                    height="700"
+                    loading="eager"
+                    fetchPriority="high"
+                    decoding="sync"
                     className="absolute inset-0 h-full w-full object-contain p-5 mix-blend-multiply"
                   />
                 </div>
@@ -133,6 +138,10 @@ const HomeHero = ({ categories = [] }) => {
                     <img
                       src={category.image}
                       alt={category.name}
+                      width="480"
+                      height="480"
+                      loading="eager"
+                      decoding="async"
                       className="absolute inset-0 h-full w-full object-contain p-4 mix-blend-multiply"
                     />
                   </div>

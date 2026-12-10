@@ -13,13 +13,13 @@ const FeaturedProducts = ({ products }) => {
             <h2 className="font-Jost text-xl font-bold uppercase tracking-wide text-[#1A1A1A] sm:text-2xl md:text-3xl">
               Get Your Fashion Style
             </h2>
-            <p className="mt-1 text-xs text-[#74787C] sm:text-sm">
+            <p className="mt-1 text-xs text-[#595D62] sm:text-sm">
               Hand-picked trending items chosen by our in-house stylists
             </p>
           </div>
           <Link
             to="/shop"
-            className="mt-3 text-xs font-semibold text-[#E53E3E] transition-colors hover:text-[#1A1A1A] sm:mt-0 sm:text-sm"
+            className="mt-3 text-xs font-semibold text-[#C53030] transition-colors hover:text-[#1A1A1A] sm:mt-0 sm:text-sm"
           >
             View Full Collection &rarr;
           </Link>

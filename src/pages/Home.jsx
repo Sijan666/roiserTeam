@@ -15,7 +15,7 @@ const Home = () => {
   const { products, categories, loading, error, retry } = useCatalog();
 
   useEffect(() => {
-    if (loading || error) return undefined;
+    if (error) return undefined;
 
     const sections = document.querySelectorAll("[data-home-reveal]");
 
@@ -40,7 +40,7 @@ const Home = () => {
     return () => observer.disconnect();
   }, [loading, error]);
 
-  if (loading || error) {
+  if (error && !products.length) {
     return (
       <>
         <Helmet>

@@ -33,21 +33,21 @@ const CategoryCollections = () => (
     <Container>
       <div className="mb-8 flex flex-col gap-5 border-b border-[#EAE4DF] pb-6 sm:mb-9 sm:flex-row sm:items-end sm:justify-between">
         <div className="max-w-2xl">
-          <p className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-[#E53E3E] sm:text-xs">
-            <span className="size-1.5 rounded-full bg-[#E53E3E]" />
+          <p className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-[#C53030] sm:text-xs">
+            <span className="size-1.5 rounded-full bg-[#C53030]" />
             Find your next favorite
           </p>
           <h2 className="mt-2 font-serif text-3xl font-semibold leading-tight tracking-[-0.02em] text-[#1A1A1A] sm:text-4xl">
             Collections for every side of you.
           </h2>
-          <p className="mt-2 max-w-xl text-sm leading-6 text-[#74787C]">
+          <p className="mt-2 max-w-xl text-sm leading-6 text-[#595D62]">
             Thoughtfully picked styles, from everyday essentials to finishing touches.
           </p>
         </div>
 
         <Link
           to="/shop"
-          className="inline-flex min-h-11 shrink-0 items-center gap-2 text-sm font-semibold text-[#1A1A1A] transition-colors hover:text-[#E53E3E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E53E3E]"
+          className="inline-flex min-h-11 shrink-0 items-center gap-2 text-sm font-semibold text-[#1A1A1A] transition-colors hover:text-[#C53030] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E53E3E]"
         >
           Browse all collections
           <FaArrowRight aria-hidden="true" className="text-xs" />
@@ -55,7 +55,7 @@ const CategoryCollections = () => (
       </div>
 
       <div className="grid gap-4 lg:grid-cols-12">
-        <article className="relative isolate flex min-h-[26rem] overflow-hidden rounded-[1.75rem] bg-linear-to-br from-[#E53E3E] to-[#B9272D] text-white sm:min-h-[29rem] lg:col-span-7">
+        <article className="relative isolate flex min-h-[26rem] overflow-hidden rounded-[1.75rem] bg-linear-to-br from-[#C53030] to-[#B9272D] text-white sm:min-h-[29rem] lg:col-span-7">
           <span
             aria-hidden="true"
             className="pointer-events-none absolute -right-24 -top-24 size-80 rounded-full border border-white/15 bg-white/5"
@@ -123,13 +123,13 @@ const CategoryCollections = () => (
               </span>
 
               <span className="relative z-10 max-w-xs">
-                <span className="block text-[10px] font-bold uppercase tracking-[0.2em] text-[#E53E3E] sm:text-xs">
+                <span className="block text-[10px] font-bold uppercase tracking-[0.2em] text-[#C53030] sm:text-xs">
                   {collection.eyebrow}
                 </span>
                 <span className="mt-2 block font-serif text-2xl font-semibold leading-tight text-[#1A1A1A] sm:text-3xl">
                   {collection.title}
                 </span>
-                <span className="mt-5 inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-[#1A1A1A] transition-colors group-hover:text-[#E53E3E]">
+                <span className="mt-5 inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-[#1A1A1A] transition-colors group-hover:text-[#C53030]">
                   {collection.action}
                   <FaArrowRight aria-hidden="true" className="text-[10px]" />
                 </span>
