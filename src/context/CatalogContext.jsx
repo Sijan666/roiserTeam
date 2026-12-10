@@ -9,6 +9,14 @@ const UPDATED_PRODUCTS_KEY = "roiser_updated_products";
 const USER_REVIEWS_KEY = "roiser_user_reviews";
 const REVIEW_OVERRIDES_KEY = "roiser_review_overrides";
 const DELETED_REVIEWS_KEY = "roiser_deleted_reviews";
+const CATALOG_CACHE_KEY = "roiser_catalog_cache";
+
+const readCachedCatalog = () => {
+  const cached = storage.get(CATALOG_CACHE_KEY, null);
+  return cached && Array.isArray(cached.products) && Array.isArray(cached.categories)
+    ? cached
+    : { products: [], categories: [] };
+};
 
 const toCleanSlug = (value) =>
   String(value || "")
@@ -17,8 +25,8 @@ const toCleanSlug = (value) =>
     .replace(/(^-|-$)/g, "");
 
 export const CatalogProvider = ({ children }) => {
-  const [baseCatalog, setBaseCatalog] = useState({ products: [], categories: [] });
-  const [loading, setLoading] = useState(true);
+  const [baseCatalog, setBaseCatalog] = useState(readCachedCatalog);
+  const [loading, setLoading] = useState(() => !readCachedCatalog().products.length);
   const [error, setError] = useState(null);
   const [reloadCount, setReloadCount] = useState(0);
 
@@ -75,11 +83,11 @@ export const CatalogProvider = ({ children }) => {
     const controller = new AbortController();
 
     const loadCatalog = async () => {
-      setLoading(true);
       setError(null);
       try {
         const nextCatalog = await fetchProductCatalog(controller.signal);
         setBaseCatalog(nextCatalog);
+        storage.set(CATALOG_CACHE_KEY, nextCatalog);
       } catch (loadError) {
         if (!controller.signal.aborted) {
           setError(
@@ -99,7 +107,10 @@ export const CatalogProvider = ({ children }) => {
     return () => controller.abort();
   }, [reloadCount]);
 
-  const retry = () => setReloadCount((count) => count + 1);
+  const retry = () => {
+    if (!baseCatalog.products.length) setLoading(true);
+    setReloadCount((count) => count + 1);
+  };
 
   // Compute merged products
   const products = useMemo(() => {

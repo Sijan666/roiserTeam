@@ -109,12 +109,12 @@ const fetchJson = async (url, signal) => {
 };
 
 export const fetchProductCatalog = async (signal) => {
-  const [productsData, categoryData] = await Promise.all([
-    fetchJson(`${DUMMYJSON_API_URL}/products?limit=0`, signal),
-    fetchJson(`${DUMMYJSON_API_URL}/products/category-list`, signal),
-  ]);
+  const productsData = await fetchJson(
+    `${DUMMYJSON_API_URL}/products?limit=0`,
+    signal
+  );
 
-  if (!Array.isArray(productsData.products) || !Array.isArray(categoryData)) {
+  if (!Array.isArray(productsData.products)) {
     throw new Error("DummyJSON returned an invalid product catalog.");
   }
 
@@ -136,10 +136,7 @@ export const fetchProductCatalog = async (signal) => {
   }, {});
 
   // Filter ONLY fashion categories
-  const fashionCategories = categoryData.filter((category) => {
-    const slug = typeof category === "string" ? category : category.slug;
-    return FASHION_CATEGORY_SLUGS.includes(slug);
-  });
+  const fashionCategories = FASHION_CATEGORY_SLUGS;
 
   const categories = [
     {
@@ -150,12 +147,8 @@ export const fetchProductCatalog = async (signal) => {
       image: products[0]?.image || "",
       description: "Explore all curated fashion, footwear, beauty & luxury accessories.",
     },
-    ...fashionCategories.map((category) => {
-      const slug = typeof category === "string" ? category : category.slug;
-      const name =
-        typeof category === "string"
-          ? slug.replace(/-/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase())
-          : category.name;
+    ...fashionCategories.map((slug) => {
+      const name = slug.replace(/-/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
       const sampleProduct = products.find((product) => product.category === slug);
 
       return {
