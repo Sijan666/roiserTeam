@@ -75,7 +75,7 @@ export const AdminCoupons = () => {
         <button
           type="button"
           onClick={handleOpenAdd}
-          className="flex items-center gap-2 rounded-lg bg-[#E53E3E] px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-[#C93232]"
+          className="flex items-center gap-2 rounded-lg bg-[#C53030] px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-[#C93232]"
         >
           <FiPlus className="text-sm" />
           <span>Create New Coupon</span>
@@ -103,7 +103,7 @@ export const AdminCoupons = () => {
                   <tr key={coupon.id} className="hover:bg-gray-50">
                     <td className="sticky left-0 z-[1] bg-white py-3.5">
                       <div className="flex items-center gap-2">
-                        <span className="flex items-center gap-1.5 rounded-md border border-red-200 bg-red-50 px-2.5 py-1 font-mono text-xs font-bold text-[#E53E3E]">
+                        <span className="flex items-center gap-1.5 rounded-md border border-red-200 bg-red-50 px-2.5 py-1 font-mono text-xs font-bold text-[#C53030]">
                           <FiTag className="text-xs" />
                           {coupon.code}
                         </span>
@@ -238,7 +238,7 @@ export const AdminCoupons = () => {
                 </button>
                 <button
                   type="submit"
-                  className="rounded bg-[#E53E3E] px-4 py-2 font-semibold text-white hover:bg-[#C93232]"
+                  className="rounded bg-[#C53030] px-4 py-2 font-semibold text-white hover:bg-[#C93232]"
                 >
                   Save Coupon
                 </button>

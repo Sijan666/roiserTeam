@@ -106,7 +106,7 @@ export const SalesAnalyticsChart = ({
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-gray-100 pb-4">
         <div>
           <div className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-red-50 text-[#E53E3E]">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-red-50 text-[#C53030]">
               <FiTrendingUp className="text-base" />
             </div>
             <div>
@@ -159,7 +159,7 @@ export const SalesAnalyticsChart = ({
               onClick={() => setTimeframe("7days")}
               className={`rounded-md px-2.5 py-1 font-semibold transition ${
                 timeframe === "7days"
-                  ? "bg-[#E53E3E] text-white shadow-2xs"
+                  ? "bg-[#C53030] text-white shadow-2xs"
                   : "text-gray-500 hover:text-gray-900"
               }`}
             >
@@ -170,7 +170,7 @@ export const SalesAnalyticsChart = ({
               onClick={() => setTimeframe("14days")}
               className={`rounded-md px-2.5 py-1 font-semibold transition ${
                 timeframe === "14days"
-                  ? "bg-[#E53E3E] text-white shadow-2xs"
+                  ? "bg-[#C53030] text-white shadow-2xs"
                   : "text-gray-500 hover:text-gray-900"
               }`}
             >
@@ -202,7 +202,7 @@ export const SalesAnalyticsChart = ({
 
         <div className="rounded-xl border border-gray-100 bg-gray-50/70 p-3">
           <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400 flex items-center gap-1">
-            <FiZap className="text-[#E53E3E] text-[11px]" /> Peak Day
+            <FiZap className="text-[#C53030] text-[11px]" /> Peak Day
           </span>
           <p className="mt-0.5 text-base font-bold text-[#1A1A1A] font-mono">
             {periodStats.peakDay.revenue > 0
@@ -213,7 +213,7 @@ export const SalesAnalyticsChart = ({
 
         <div className="rounded-xl border border-gray-100 bg-gray-50/70 p-3">
           <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400 flex items-center gap-1">
-            <FiShoppingBag className="text-[#74787C] text-[11px]" /> Total Orders
+            <FiShoppingBag className="text-[#595D62] text-[11px]" /> Total Orders
           </span>
           <p className="mt-0.5 text-base font-bold text-[#1A1A1A] font-mono">
             {periodStats.totalOrders} Units
@@ -327,7 +327,7 @@ export const SalesAnalyticsChart = ({
       {/* Chart Subtext / Legend */}
       <div className="mt-3 flex items-center justify-between border-t border-gray-100 pt-3 text-[11px] text-gray-400">
         <div className="flex items-center gap-2">
-          <span className="h-2 w-2 rounded-full bg-[#E53E3E]" />
+          <span className="h-2 w-2 rounded-full bg-[#C53030]" />
           <span>Completed &amp; Active Sales Revenue</span>
         </div>
         <span>Hover cursor over points to view order details</span>

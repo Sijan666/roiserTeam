@@ -271,7 +271,7 @@ export const AdminProducts = () => {
           <button
             type="button"
             onClick={handleOpenAdd}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#E53E3E] px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[#C93232]"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#C53030] px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[#C93232]"
           >
             <FiPlus className="text-sm" />
             <span>Add Single Product</span>
@@ -482,7 +482,7 @@ export const AdminProducts = () => {
                 </button>
                 <button
                   type="submit"
-                  className="rounded bg-[#E53E3E] px-4 py-2 font-semibold text-white hover:bg-[#C93232]"
+                  className="rounded bg-[#C53030] px-4 py-2 font-semibold text-white hover:bg-[#C93232]"
                 >
                   {editingProduct ? "Save Changes" : "Create Product"}
                 </button>
@@ -589,7 +589,7 @@ export const AdminProducts = () => {
                   type="button"
                   onClick={handleProcessBulkUpload}
                   disabled={!bulkFile}
-                  className="rounded bg-[#E53E3E] px-4 py-2 font-semibold text-white hover:bg-[#C93232] disabled:opacity-50 transition"
+                  className="rounded bg-[#C53030] px-4 py-2 font-semibold text-white hover:bg-[#C93232] disabled:opacity-50 transition"
                 >
                   Upload & Import
                 </button>

@@ -80,7 +80,7 @@ export const AdminLayout = () => {
             <Link to={'/'}>
               <img src={logo} alt="Roiser" className="h-6 w-auto sm:h-7" />
             </Link>
-            <span className="rounded bg-red-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#E53E3E]">
+            <span className="rounded bg-red-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#C53030]">
               Admin
             </span>
           </div>
@@ -110,7 +110,7 @@ export const AdminLayout = () => {
                 className={({ isActive }) =>
                   `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
                     isActive
-                      ? "bg-[#E53E3E] text-white shadow-sm"
+                      ? "bg-[#C53030] text-white shadow-sm"
                       : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"
                   }`
                 }
@@ -123,7 +123,7 @@ export const AdminLayout = () => {
                       <span
                         className={`ml-auto rounded-full px-2 py-0.5 text-[10px] font-bold ${
                           isActive
-                            ? "bg-white text-[#E53E3E]"
+                            ? "bg-white text-[#C53030]"
                             : "bg-red-100 text-red-700"
                         }`}
                       >
@@ -219,7 +219,7 @@ export const AdminLayout = () => {
                   `inline-flex shrink-0 items-center gap-2 rounded-full px-3 py-2 text-xs font-semibold transition-colors ${
                     isActive
                       ? "bg-[#1A1A1A] text-white"
-                      : "text-[#74787C] hover:bg-white hover:text-[#1A1A1A]"
+                      : "text-[#595D62] hover:bg-white hover:text-[#1A1A1A]"
                   }`
                 }
               >

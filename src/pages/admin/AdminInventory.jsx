@@ -553,7 +553,7 @@ export const AdminInventory = () => {
         ) : (
           <div className="max-h-[calc(100vh-320px)] overflow-auto overscroll-contain">
             <table className="w-full text-left text-xs">
-              <thead className="sticky top-0 z-10 border-b border-[#E5E5E5] bg-[#F6F6F6] text-[11px] font-bold uppercase tracking-wider text-[#74787C] shadow-[0_1px_0_#E5E5E5]">
+              <thead className="sticky top-0 z-10 border-b border-[#E5E5E5] bg-[#F6F6F6] text-[11px] font-bold uppercase tracking-wider text-[#595D62] shadow-[0_1px_0_#E5E5E5]">
                 <tr>
                   <th className="sticky left-0 z-20 bg-[#F6F6F6] py-3.5 pl-4 pr-2 w-10">
                     <input

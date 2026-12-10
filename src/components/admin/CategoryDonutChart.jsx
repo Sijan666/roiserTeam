@@ -35,7 +35,7 @@ export const CategoryDonutChart = ({ categoryBreakdown }) => {
       <div>
         {/* Header */}
         <div className="flex items-center gap-2 border-b border-gray-100 pb-4">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-red-50 text-[#E53E3E]">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-red-50 text-[#C53030]">
             <FiPieChart className="text-base" />
           </div>
           <div>

@@ -187,7 +187,7 @@ export const AdminOrders = () => {
               onClick={() => setStatusFilter(status)}
               className={`rounded-lg px-2.5 py-1.5 sm:px-3 sm:py-1.5 text-xs font-semibold capitalize transition ${
                 statusFilter === status
-                  ? "bg-[#E53E3E] text-white"
+                  ? "bg-[#C53030] text-white"
                   : "bg-white text-gray-600 hover:bg-gray-100 border border-gray-200"
               }`}
             >
@@ -296,7 +296,7 @@ export const AdminOrders = () => {
                           <button
                             type="button"
                             onClick={() => setPrintOrder(order)}
-                            className="rounded-lg border border-gray-200 p-1.5 text-gray-600 hover:bg-gray-100 hover:text-[#E53E3E]"
+                            className="rounded-lg border border-gray-200 p-1.5 text-gray-600 hover:bg-gray-100 hover:text-[#C53030]"
                             title="Print Invoice / Packing Slip"
                           >
                             <FiPrinter className="text-sm" />
@@ -347,7 +347,7 @@ export const AdminOrders = () => {
                   }}
                   className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 px-3 py-1.5 text-xs font-semibold text-gray-700 hover:bg-gray-100"
                 >
-                  <FiPrinter className="text-sm text-[#E53E3E]" />
+                  <FiPrinter className="text-sm text-[#C53030]" />
                   <span>Print Invoice</span>
                 </button>
                 <button
@@ -471,7 +471,7 @@ export const AdminOrders = () => {
               )}
               <div className="flex w-52 justify-between border-t border-gray-200 pt-1 text-sm font-bold text-gray-900">
                 <span>Total:</span>
-                <span className="text-[#E53E3E]">
+                <span className="text-[#C53030]">
                   {formatPrice(getOrderTotal(selectedOrder))}
                 </span>
               </div>

@@ -89,7 +89,7 @@ export const AdminBanners = () => {
         {/* Top Header Announcement Control */}
         <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm">
           <div className="flex items-center gap-2.5 border-b border-gray-100 pb-3">
-            <div className="rounded-md bg-red-50 p-2 text-[#E53E3E]">
+            <div className="rounded-md bg-red-50 p-2 text-[#C53030]">
               <FiVolume2 className="text-lg" />
             </div>
             <div>
@@ -137,7 +137,7 @@ export const AdminBanners = () => {
               <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
                 Live Preview
               </span>
-              <div className="mt-1 flex items-center justify-between rounded bg-[#E53E3E] px-3 py-1.5 text-[11px] text-white">
+              <div className="mt-1 flex items-center justify-between rounded bg-[#C53030] px-3 py-1.5 text-[11px] text-white">
                 <span className="truncate">{announcementText || "Announcement text here"}</span>
                 <span className="rounded bg-white/20 px-2 py-0.5 text-[10px] font-bold">
                   {saleBtnText}
@@ -147,7 +147,7 @@ export const AdminBanners = () => {
 
             <button
               type="submit"
-              className="mt-2 w-full rounded-lg bg-[#E53E3E] py-2.5 text-xs font-semibold text-white transition hover:bg-[#C93232]"
+              className="mt-2 w-full rounded-lg bg-[#C53030] py-2.5 text-xs font-semibold text-white transition hover:bg-[#C93232]"
             >
               Save Top Notice
             </button>
@@ -229,7 +229,7 @@ export const AdminBanners = () => {
 
             <button
               type="submit"
-              className="mt-2 w-full rounded-lg bg-[#E53E3E] py-2.5 text-xs font-semibold text-white transition hover:bg-[#C93232]"
+              className="mt-2 w-full rounded-lg bg-[#C53030] py-2.5 text-xs font-semibold text-white transition hover:bg-[#C93232]"
             >
               Save Hero Banner
             </button>

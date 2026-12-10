@@ -117,7 +117,7 @@ export const AdminCustomers = () => {
             <span className="text-xs font-semibold uppercase tracking-wider text-gray-500">
               Total Shoppers
             </span>
-            <div className="rounded-lg bg-red-50 p-2 text-[#E53E3E]">
+            <div className="rounded-lg bg-red-50 p-2 text-[#C53030]">
               <FiUsers className="text-lg" />
             </div>
           </div>
@@ -193,7 +193,7 @@ export const AdminCustomers = () => {
                   <tr key={cust.id} className="hover:bg-gray-50">
                     <td className="sticky left-0 z-[1] bg-white py-3.5">
                       <div className="flex items-center gap-3">
-                        <div className="flex size-9 items-center justify-center rounded-full bg-red-50 text-xs font-bold text-[#E53E3E]">
+                        <div className="flex size-9 items-center justify-center rounded-full bg-red-50 text-xs font-bold text-[#C53030]">
                           {cust.name.slice(0, 2).toUpperCase()}
                         </div>
                         <div>
@@ -217,7 +217,7 @@ export const AdminCustomers = () => {
                     <td className="py-3.5 font-bold text-gray-900">
                       {cust.orders.length} order{cust.orders.length !== 1 ? "s" : ""}
                     </td>
-                    <td className="py-3.5 font-bold text-[#E53E3E]">
+                    <td className="py-3.5 font-bold text-[#C53030]">
                       {formatPrice(cust.totalSpent)}
                     </td>
                     <td className="py-3.5 text-gray-400">
@@ -253,7 +253,7 @@ export const AdminCustomers = () => {
           <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-xl bg-white p-6 shadow-2xl">
             <div className="flex items-center justify-between border-b border-gray-100 pb-4">
               <div className="flex items-center gap-3">
-                <div className="flex size-10 items-center justify-center rounded-full bg-red-100 text-sm font-bold text-[#E53E3E]">
+                <div className="flex size-10 items-center justify-center rounded-full bg-red-100 text-sm font-bold text-[#C53030]">
                   {selectedCustomer.name.slice(0, 2).toUpperCase()}
                 </div>
                 <div>
@@ -280,7 +280,7 @@ export const AdminCustomers = () => {
               </div>
               <div>
                 <span className="text-gray-500">Lifetime Spending:</span>
-                <p className="text-base font-bold text-[#E53E3E]">
+                <p className="text-base font-bold text-[#C53030]">
                   {formatPrice(selectedCustomer.totalSpent)}
                 </p>
               </div>

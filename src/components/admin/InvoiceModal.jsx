@@ -78,7 +78,7 @@ export const InvoiceModal = ({ order, onClose }) => {
             <button
               type="button"
               onClick={handlePrint}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#E53E3E] px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-[#C93232] transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#C53030] px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-[#C93232] transition cursor-pointer"
             >
               <FiPrinter className="text-sm" />
               <span>Print Invoice / Slip</span>
@@ -108,7 +108,7 @@ export const InvoiceModal = ({ order, onClose }) => {
               <p className="text-gray-500">Email: support@roiser.com | Tel: +258 2159-2159</p>
             </div>
             <div className="sm:text-right">
-              <span className="inline-block rounded bg-red-50 border border-red-200 px-3 py-1 font-mono text-sm font-bold text-[#E53E3E] uppercase tracking-wider">
+              <span className="inline-block rounded bg-red-50 border border-red-200 px-3 py-1 font-mono text-sm font-bold text-[#C53030] uppercase tracking-wider">
                 PACKING SLIP
               </span>
               <p className="mt-2 text-base font-bold text-gray-900">INVOICE #{orderId}</p>
@@ -212,7 +212,7 @@ export const InvoiceModal = ({ order, onClose }) => {
               )}
               <div className="flex justify-between border-t-2 border-gray-900 pt-2 text-sm font-bold text-gray-900">
                 <span>Total Amount:</span>
-                <span className="text-[#E53E3E]">{formatPrice(total)}</span>
+                <span className="text-[#C53030]">{formatPrice(total)}</span>
               </div>
             </div>
           </div>

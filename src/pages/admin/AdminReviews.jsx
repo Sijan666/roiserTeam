@@ -116,7 +116,7 @@ export const AdminReviews = () => {
             <span className="text-xs font-semibold uppercase tracking-wider text-gray-500">
               Total Reviews
             </span>
-            <div className="rounded-lg bg-red-50 p-2 text-[#E53E3E]">
+            <div className="rounded-lg bg-red-50 p-2 text-[#C53030]">
               <FiMessageSquare className="text-lg" />
             </div>
           </div>
@@ -185,7 +185,7 @@ export const AdminReviews = () => {
               onClick={() => setFilterStatus(status)}
               className={`rounded-lg px-3 py-1.5 text-xs font-semibold capitalize transition ${
                 filterStatus === status
-                  ? "bg-[#E53E3E] text-white"
+                  ? "bg-[#C53030] text-white"
                   : "bg-white text-gray-600 hover:bg-gray-100 border border-gray-200"
               }`}
             >
