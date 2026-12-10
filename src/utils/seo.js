@@ -1,4 +1,4 @@
-export const SITE_URL = "https://roiser-team.vercel.app";
+export const SITE_URL = "https://roiserecommerce.vercel.app";
 
 export const absoluteUrl = (path) => new URL(path, `${SITE_URL}/`).href;
 

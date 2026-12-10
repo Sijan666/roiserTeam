@@ -6,29 +6,29 @@ import { absoluteUrl, DEFAULT_OG_IMAGE, SITE_URL } from "../../utils/seo";
 
 const routeMetadata = {
   "/": {
-    title: "Roiser | Modern eCommerce Fashion Store",
+    title: "Fashion, Clothing & Accessories | Roiser Ecommerce",
     description:
-      "Explore curated fashion, trending apparel, statement jewelry, and premium outerwear at Roiser.",
+      "Discover curated fashion, modern clothing, and standout accessories at Roiser Ecommerce, your destination for everyday style.",
   },
   "/shop": {
-    title: "Shop Fashion & Apparel | Roiser",
+    title: "Shop Fashion & Clothing Online | Roiser Ecommerce",
     description:
-      "Browse fashion, beauty, electronics, home, and lifestyle products in Roiser's complete online catalog.",
+      "Shop curated clothing, fashion, shoes, and accessories at Roiser Ecommerce. Explore new arrivals and find your next favorite style.",
   },
   "/about": {
-    title: "About Roiser | Handcrafted Luxury & Sustainable Fashion",
+    title: "About Our Fashion Story | Roiser Ecommerce",
     description:
-      "Learn about Roiser's commitment to timeless silhouettes, ethical European craftsmanship, and sustainable luxury.",
+      "Learn about Roiser Ecommerce and our curated collection of modern fashion, clothing, accessories, and everyday styles.",
   },
   "/faq": {
-    title: "Frequently Asked Questions (FAQ) | Roiser",
+    title: "Fashion Store FAQs | Roiser Ecommerce",
     description:
-      "Answers to questions regarding shipping speeds, returns, international duties, sizing, and order payments at Roiser.",
+      "Find answers about Roiser Ecommerce orders, fashion sizing, shipping, returns, payment options, and shopping support.",
   },
   "/contact": {
-    title: "Contact Customer Concierge | Roiser",
+    title: "Customer Support | Roiser Ecommerce",
     description:
-      "Get in touch with Roiser customer concierge for bespoke tailoring appointments, sizing queries, and order support.",
+      "Contact Roiser Ecommerce for help with fashion orders, shipping, returns, sizing, and product questions.",
   },
   "/cart": {
     title: "Shopping Cart | Roiser",
@@ -84,15 +84,15 @@ const RouteSeo = () => {
   const isOrderSuccess = location.pathname.startsWith("/order-success/");
   const metadata = category
     ? {
-        title: `${category.name} Products | Roiser`,
-        description: `Shop ${category.name.toLowerCase()} products at Roiser. Browse the latest selection and find your next favorite.`,
+        title: `${category.name} Products | Roiser Ecommerce`,
+        description: `Shop ${category.name.toLowerCase()} at Roiser Ecommerce. Browse curated fashion, clothing, and accessories to find your next favorite.`,
       }
     : isOrderSuccess
       ? routeMetadata["/order-success"]
       : routeMetadata[location.pathname] || {
-          title: "Roiser | Modern eCommerce Fashion Store",
-          description:
-            "Shop fashion, beauty, electronics, home, and lifestyle products at Roiser.",
+        title: "Fashion, Clothing & Accessories | Roiser Ecommerce",
+        description:
+          "Discover curated fashion, clothing, and accessories at Roiser Ecommerce, your destination for everyday style.",
         };
   const noindex = Boolean(metadata.noindex);
   const canonicalPath = category
@@ -109,15 +109,19 @@ const RouteSeo = () => {
   if (location.pathname === "/") {
     schemas.push({
       "@context": "https://schema.org",
-      "@type": "Organization",
-      name: "Roiser",
+      "@type": "OnlineStore",
+      "@id": `${SITE_URL}/#store`,
+      name: "Roiser Ecommerce",
+      alternateName: "Roiser",
       url: SITE_URL,
       logo: DEFAULT_OG_IMAGE,
     });
     schemas.push({
       "@context": "https://schema.org",
       "@type": "WebSite",
-      name: "Roiser",
+      "@id": `${SITE_URL}/#website`,
+      name: "Roiser Ecommerce",
+      alternateName: "Roiser",
       url: SITE_URL,
       potentialAction: {
         "@type": "SearchAction",
@@ -143,7 +147,7 @@ const RouteSeo = () => {
         }
       />
       {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
-      <meta property="og:site_name" content="Roiser" />
+      <meta property="og:site_name" content="Roiser Ecommerce" />
       <meta property="og:type" content={metadata.type || "website"} />
       {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
       <meta property="og:title" content={metadata.title} />

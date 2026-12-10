@@ -11,10 +11,14 @@ const truncateDescription = (description) => {
 const ProductSeo = ({ product }) => {
   useEffect(() => {
     const cleanups = [];
-    const title = product ? `${product.title} | Roiser Luxury Fashion` : "Product | Roiser";
+    const title = product
+      ? `${product.title} | Roiser Ecommerce`
+      : "Product Details | Roiser Ecommerce";
     const description = product
-      ? truncateDescription(`${product.title} by ${product.brand}. ${product.description}`)
-      : "Browse product details and shop the Roiser catalog.";
+      ? truncateDescription(
+          `${product.title} by ${product.brand} at Roiser Ecommerce. ${product.description}`
+        )
+      : "Explore product details, fashion, clothing, and accessories at Roiser Ecommerce.";
     const imageUrl = product?.image ? absoluteUrl(product.image) : DEFAULT_OG_IMAGE;
     const canonical = document.head.querySelector('link[rel="canonical"]');
     const previousTitle = document.title;
@@ -93,7 +97,7 @@ const ProductSeo = ({ product }) => {
         ? "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
         : "noindex, nofollow"
     );
-    setMeta("property", "og:site_name", "Roiser");
+    setMeta("property", "og:site_name", "Roiser Ecommerce");
     setMeta("property", "og:type", product ? "product" : "website");
     setMeta("property", "og:url", product ? absoluteUrl(`/product/${product.slug}`) : null);
     setMeta("property", "og:title", title);
@@ -129,7 +133,7 @@ const ProductSeo = ({ product }) => {
           itemCondition: "https://schema.org/NewCondition",
           seller: {
             "@type": "Organization",
-            name: "Roiser",
+            name: "Roiser Ecommerce",
           },
         },
       };
