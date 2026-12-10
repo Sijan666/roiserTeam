@@ -49,7 +49,7 @@ const Signup = () => {
   const submitButtonClassName = [
     "h-12 min-h-12 w-full rounded-full border border-[#1A1A1A]",
     "bg-[#1A1A1A] px-5 py-0 text-sm font-semibold leading-none tracking-normal",
-    "text-white transition-colors hover:border-[#E53E3E] hover:bg-[#E53E3E]",
+    "text-white transition-colors hover:border-[#E53E3E] hover:bg-[#C53030]",
     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E53E3E]",
     "focus-visible:ring-offset-2 disabled:cursor-not-allowed",
     "disabled:border-[#74787C] disabled:bg-[#74787C] disabled:opacity-50",
@@ -117,7 +117,7 @@ const Signup = () => {
           <div className={authCardClassName}>
             <aside className="hidden min-w-0 flex-col justify-between bg-[radial-gradient(ellipse_at_50%_15%,#efeee9,#dad7d0)] p-5 sm:p-8 lg:flex lg:p-10">
               <div>
-                <p className="font-[Geist_Mono] text-[10px] tracking-[0.22em] text-[#74787C]">
+                <p className="font-[Geist_Mono] text-[10px] tracking-[0.22em] text-[#595D62]">
                   ROISER ATELIER
                 </p>
                 <h2 className="mt-3 font-Jost text-2xl font-medium tracking-tight text-[#1A1A1A]">
@@ -183,7 +183,7 @@ const Signup = () => {
                 <Link
                   to="/login"
                   state={location.state}
-                  className={`${accountTabClassName} text-[#74787C] transition-colors hover:text-[#1A1A1A]`}
+                  className={`${accountTabClassName} text-[#595D62] transition-colors hover:text-[#1A1A1A]`}
                 >
                   Sign In
                 </Link>
@@ -202,7 +202,7 @@ const Signup = () => {
                 <h1 className="font-Jost text-3xl font-semibold tracking-tight text-[#151515] sm:text-4xl">
                   Create account
                 </h1>
-                <p className="mt-1 text-sm text-[#74787C]">
+                <p className="mt-1 text-sm text-[#595D62]">
                   Join Roiser for a more considered shopping experience.
                 </p>
               </header>
@@ -311,7 +311,7 @@ const Signup = () => {
                       type="button"
                       aria-label={passwordVisible ? "Hide password" : "Show password"}
                       onClick={() => setPasswordVisible((visible) => !visible)}
-                      className="absolute inset-y-0 right-4 text-xs font-semibold text-[#74787C] hover:text-[#E53E3E]"
+                      className="absolute inset-y-0 right-4 text-xs font-semibold text-[#595D62] hover:text-[#C53030]"
                     >
                       {passwordVisible ? "Hide" : "Show"}
                     </button>
@@ -332,7 +332,7 @@ const Signup = () => {
                         style={{ width: `${passwordStrength * 33.33}%` }}
                       />
                     </div>
-                    <span className="text-[10px] text-[#74787C]">
+                    <span className="text-[10px] text-[#595D62]">
                       {passwordValue
                         ? ["", "Weak", "Good", "Strong"][passwordStrength]
                         : "Password strength"}
@@ -351,10 +351,10 @@ const Signup = () => {
                   />
                   <label
                     htmlFor="terms"
-                    className="text-xs leading-tight text-[#74787C]"
+                    className="text-xs leading-tight text-[#595D62]"
                   >
                     I agree to the{" "}
-                    <Link to="/about" className="text-[#E53E3E] underline">
+                    <Link to="/about" className="text-[#C53030] underline">
                       Terms of Service
                     </Link>{" "}
                     and Privacy Policy.
@@ -384,12 +384,12 @@ const Signup = () => {
                 </Button>
               </form>
 
-              <p className="mt-6 text-center text-xs text-[#74787C]">
+              <p className="mt-6 text-center text-xs text-[#595D62]">
                 Already a member?{" "}
                 <Link
                   to="/login"
                   state={location.state}
-                  className="font-semibold text-[#1A1A1A] underline underline-offset-4 hover:text-[#E53E3E]"
+                  className="font-semibold text-[#1A1A1A] underline underline-offset-4 hover:text-[#C53030]"
                 >
                   Sign in
                 </Link>

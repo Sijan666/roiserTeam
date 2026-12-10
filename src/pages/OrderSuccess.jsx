@@ -72,13 +72,13 @@ const OrderSuccess = () => {
           <title>Order Not Found | Roiser</title>
         </Helmet>
         <Container className="py-20 text-center max-w-lg">
-          <div className="w-20 h-20 bg-red-50 text-[#E53E3E] rounded-full flex items-center justify-center mx-auto mb-6">
+          <div className="w-20 h-20 bg-red-50 text-[#C53030] rounded-full flex items-center justify-center mx-auto mb-6">
             <FiAlertCircle className="text-4xl" />
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold text-[#1A1A1A] font-Jost mb-3">
             Order Not Found
           </h1>
-          <p className="text-xs sm:text-sm text-[#74787C] mb-8 leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#595D62] mb-8 leading-relaxed">
             We couldn't find an order matching reference <strong>#{orderId}</strong>. It may have been cleared from local history or placed under a different account.
           </p>
           <div className="flex justify-center gap-4">
@@ -139,7 +139,7 @@ const OrderSuccess = () => {
           <h1 className="text-2xl sm:text-3xl font-bold text-[#1A1A1A] font-Jost mt-4 mb-2 print:mt-0">
             Thank You for Your Order!
           </h1>
-          <p className="text-xs sm:text-sm text-[#74787C] max-w-md mx-auto mb-8 print:mb-6">
+          <p className="text-xs sm:text-sm text-[#595D62] max-w-md mx-auto mb-8 print:mb-6">
             Your order <strong>#{resolvedOrderId}</strong> has been registered ({resolvedStatus}). A confirmation email has been sent to <strong>{customerEmail}</strong>.
           </p>
 
@@ -155,21 +155,21 @@ const OrderSuccess = () => {
           <div className="bg-[#F8F9FA] rounded-md p-6 text-left border border-gray-200 text-xs sm:text-sm mb-8 space-y-4">
             <div className="flex flex-col sm:flex-row justify-between pb-4 border-b border-gray-200 gap-2">
               <div>
-                <span className="text-[#74787C] block text-xs">Order Number:</span>
+                <span className="text-[#595D62] block text-xs">Order Number:</span>
                 <strong className="text-[#1A1A1A] font-bold">#{resolvedOrderId}</strong>
               </div>
               <div>
-                <span className="text-[#74787C] block text-xs">Date:</span>
+                <span className="text-[#595D62] block text-xs">Date:</span>
                 <span className="text-[#1A1A1A]">
                   {order.createdAt ? new Date(order.createdAt).toLocaleDateString() : "Today"}
                 </span>
               </div>
               <div>
-                <span className="text-[#74787C] block text-xs">Status:</span>
+                <span className="text-[#595D62] block text-xs">Status:</span>
                 <span className="text-[#1A1A1A] font-semibold">{resolvedStatus}</span>
               </div>
               <div>
-                <span className="text-[#74787C] block text-xs">Payment Method:</span>
+                <span className="text-[#595D62] block text-xs">Payment Method:</span>
                 <span className="text-[#1A1A1A] uppercase font-semibold">
                   {resolvedPayment}
                 </span>
@@ -178,7 +178,7 @@ const OrderSuccess = () => {
 
             {/* Delivery To */}
             <div className="pb-4 border-b border-gray-200">
-              <span className="text-[#74787C] block text-xs mb-1">Delivering To:</span>
+              <span className="text-[#595D62] block text-xs mb-1">Delivering To:</span>
               <p className="font-semibold text-[#1A1A1A]">{customerName}</p>
               <p className="text-gray-600">
                 {[order.customer?.address, order.customer?.city, order.customer?.state, order.customer?.zipCode]
@@ -217,7 +217,7 @@ const OrderSuccess = () => {
             </div>
 
             {/* Financial Totals */}
-            <div className="pt-4 border-t border-gray-200 space-y-1.5 text-xs text-[#74787C]">
+            <div className="pt-4 border-t border-gray-200 space-y-1.5 text-xs text-[#595D62]">
               <div className="flex justify-between">
                 <span>Subtotal:</span>
                 <span>{formatCurrency(resolvedSubtotal)}</span>
@@ -242,7 +242,7 @@ const OrderSuccess = () => {
               )}
               <div className="flex justify-between text-sm font-bold text-[#1A1A1A] pt-2 border-t border-gray-200">
                 <span>Total Amount Paid:</span>
-                <span className="text-[#E53E3E] text-base">
+                <span className="text-[#C53030] text-base">
                   {formatCurrency(resolvedTotal)}
                 </span>
               </div>

@@ -56,7 +56,7 @@ const Cart = () => {
           <h2 className="text-2xl sm:text-3xl font-bold text-[#1A1A1A] font-Jost mb-3">
             Your Shopping Cart is Empty
           </h2>
-          <p className="text-sm text-[#74787C] max-w-md mx-auto mb-8">
+          <p className="text-sm text-[#595D62] max-w-md mx-auto mb-8">
             You don't have any items in your shopping bag. Explore our collection of seasonal garments and luxury fashion.
           </p>
           <Link to="/shop">
@@ -81,7 +81,7 @@ const Cart = () => {
           <h1 className="text-3xl sm:text-4xl font-bold text-[#1A1A1A] font-Jost">
             Shopping Cart
           </h1>
-          <p className="text-xs sm:text-sm text-[#74787C] mt-1">
+          <p className="text-xs sm:text-sm text-[#595D62] mt-1">
             Review your selected items before proceeding to checkout
           </p>
         </Container>
@@ -95,7 +95,7 @@ const Cart = () => {
             <div className="hidden sm:block overflow-x-auto border border-gray-200 rounded-md bg-white">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="bg-gray-50 border-b border-gray-200 text-xs font-semibold uppercase text-[#74787C] tracking-wider">
+                  <tr className="bg-gray-50 border-b border-gray-200 text-xs font-semibold uppercase text-[#595D62] tracking-wider">
                     <th className="py-4 px-5">Product</th>
                     <th className="py-4 px-4">Price</th>
                     <th className="py-4 px-4 text-center">Quantity</th>
@@ -121,11 +121,11 @@ const Cart = () => {
                           <div>
                             <Link
                               to={`/product/${item.slug}`}
-                              className="font-semibold text-[#1A1A1A] hover:text-[#E53E3E] transition-colors line-clamp-1"
+                              className="font-semibold text-[#1A1A1A] hover:text-[#C53030] transition-colors line-clamp-1"
                             >
                               {item.title}
                             </Link>
-                            <p className="text-xs text-[#74787C] mt-0.5">
+                            <p className="text-xs text-[#595D62] mt-0.5">
                               Size: {item.selectedSize} &bull; Color: {item.selectedColor}
                             </p>
                           </div>
@@ -182,7 +182,7 @@ const Cart = () => {
                           onClick={() =>
                             removeFromCart(item.id, item.selectedSize, item.selectedColor)
                           }
-                          className="text-gray-400 hover:text-[#E53E3E] transition-colors p-2"
+                          className="text-gray-400 hover:text-[#C53030] transition-colors p-2"
                         >
                           <FiTrash2 className="text-base" />
                         </button>
@@ -212,7 +212,7 @@ const Cart = () => {
                     >
                       {item.title}
                     </Link>
-                    <p className="text-xs text-[#74787C] mb-2">
+                    <p className="text-xs text-[#595D62] mb-2">
                       {item.selectedSize} / {item.selectedColor}
                     </p>
                     <div className="flex items-center gap-3">
@@ -257,7 +257,7 @@ const Cart = () => {
                     onClick={() =>
                       removeFromCart(item.id, item.selectedSize, item.selectedColor)
                     }
-                    className="text-gray-400 hover:text-[#E53E3E] p-2"
+                    className="text-gray-400 hover:text-[#C53030] p-2"
                   >
                     <FiTrash2 className="text-lg" />
                   </button>
@@ -275,7 +275,7 @@ const Cart = () => {
               <button
                 type="button"
                 onClick={clearCart}
-                className="text-xs text-[#74787C] hover:text-[#E53E3E] underline font-medium"
+                className="text-xs text-[#595D62] hover:text-[#C53030] underline font-medium"
               >
                 Clear entire shopping cart
               </button>
@@ -338,7 +338,7 @@ const Cart = () => {
               Order Summary
             </h3>
 
-            <div className="space-y-3 text-xs sm:text-sm text-[#74787C]">
+            <div className="space-y-3 text-xs sm:text-sm text-[#595D62]">
               <div className="flex justify-between">
                 <span>Subtotal ({cartCount} items)</span>
                 <span className="font-semibold text-[#1A1A1A]">
@@ -379,7 +379,7 @@ const Cart = () => {
 
             <div className="pt-4 border-t border-gray-200 flex justify-between items-baseline">
               <span className="text-base font-bold text-[#1A1A1A]">Estimated Total</span>
-              <span className="text-2xl font-bold text-[#E53E3E]">
+              <span className="text-2xl font-bold text-[#C53030]">
                 {formatCurrency(orderTotal)}
               </span>
             </div>
@@ -393,7 +393,7 @@ const Cart = () => {
               Proceed To Checkout <FiArrowRight />
             </Button>
 
-            <p className="text-[11px] text-[#74787C] text-center">
+            <p className="text-[11px] text-[#595D62] text-center">
               Taxes and shipping confirmed during checkout step.
             </p>
           </div>

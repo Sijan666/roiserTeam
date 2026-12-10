@@ -60,7 +60,7 @@ const NotFound = () => {
           {/* Main Hero Card */}
           <div className="mx-auto max-w-3xl text-center">
             {/* Top Pill Badge */}
-            <div className="inline-flex items-center gap-2 rounded-full border border-red-200/80 bg-red-50/90 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-[#E53E3E] shadow-2xs">
+            <div className="inline-flex items-center gap-2 rounded-full border border-red-200/80 bg-red-50/90 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-[#C53030] shadow-2xs">
               <FiAlertCircle className="text-xs" />
               <span>404 Error &bull; Lost In The Runway</span>
             </div>
@@ -97,7 +97,7 @@ const NotFound = () => {
               />
               <button
                 type="submit"
-                className="shrink-0 rounded-xl bg-[#E53E3E] px-4 py-2 text-xs font-semibold text-white shadow-2xs hover:bg-[#c93232] transition cursor-pointer"
+                className="shrink-0 rounded-xl bg-[#C53030] px-4 py-2 text-xs font-semibold text-white shadow-2xs hover:bg-[#c93232] transition cursor-pointer"
               >
                 Search
               </button>
@@ -110,7 +110,7 @@ const NotFound = () => {
                 <Link
                   key={tag.label}
                   to={`/shop?q=${encodeURIComponent(tag.query)}`}
-                  className="rounded-full border border-gray-200 bg-white px-3 py-1 text-[11px] font-medium text-gray-600 transition hover:border-[#E53E3E] hover:text-[#E53E3E] hover:shadow-2xs"
+                  className="rounded-full border border-gray-200 bg-white px-3 py-1 text-[11px] font-medium text-gray-600 transition hover:border-[#E53E3E] hover:text-[#C53030] hover:shadow-2xs"
                 >
                   {tag.label}
                 </Link>
@@ -150,7 +150,7 @@ const NotFound = () => {
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-8">
                 <div>
                   <div className="flex items-center gap-2">
-                    <FiCompass className="text-[#E53E3E] text-lg" />
+                    <FiCompass className="text-[#C53030] text-lg" />
                     <h2 className="text-lg sm:text-xl font-bold text-gray-900 font-Jost uppercase tracking-wider">
                       While You&apos;re Here
                     </h2>
@@ -162,7 +162,7 @@ const NotFound = () => {
 
                 <Link
                   to="/shop"
-                  className="text-xs font-bold text-[#E53E3E] hover:underline self-start sm:self-auto"
+                  className="text-xs font-bold text-[#C53030] hover:underline self-start sm:self-auto"
                 >
                   View Full Catalog &rarr;
                 </Link>
@@ -188,7 +188,7 @@ const NotFound = () => {
             <p className="text-xs text-gray-500">
               Our support team is available 24/7. Reach out directly or browse our FAQ page.
             </p>
-            <div className="mt-4 flex items-center justify-center gap-4 text-xs font-bold text-[#E53E3E]">
+            <div className="mt-4 flex items-center justify-center gap-4 text-xs font-bold text-[#C53030]">
               <Link to="/faq" className="hover:underline">
                 Read FAQs &rarr;
               </Link>

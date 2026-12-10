@@ -118,7 +118,7 @@ const Checkout = () => {
     return (
       <Container className="py-20 text-center">
         <h2 className="text-2xl font-bold mb-3 font-Jost">Your Cart is Empty</h2>
-        <p className="text-sm text-[#74787C] mb-6">
+        <p className="text-sm text-[#595D62] mb-6">
           Please add products to your cart before proceeding to checkout.
         </p>
         <Link to="/shop">
@@ -140,7 +140,7 @@ const Checkout = () => {
           <h1 className="text-3xl sm:text-4xl font-bold text-[#1A1A1A] font-Jost">
             Checkout
           </h1>
-          <p className="text-xs sm:text-sm text-[#74787C] mt-1">
+          <p className="text-xs sm:text-sm text-[#595D62] mt-1">
             Complete your order with 256-bit SSL encrypted security
           </p>
         </Container>
@@ -356,7 +356,7 @@ const Checkout = () => {
                       />
                       <div>
                         <p className="text-sm font-semibold text-[#1A1A1A]">Standard Delivery</p>
-                        <p className="text-xs text-[#74787C]">3–5 business days</p>
+                        <p className="text-xs text-[#595D62]">3–5 business days</p>
                       </div>
                     </div>
                     <span className="text-sm font-bold text-[#1A1A1A]">
@@ -382,7 +382,7 @@ const Checkout = () => {
                       />
                       <div>
                         <p className="text-sm font-semibold text-[#1A1A1A]">Express Courier</p>
-                        <p className="text-xs text-[#74787C]">1–2 business days priority</p>
+                        <p className="text-xs text-[#595D62]">1–2 business days priority</p>
                       </div>
                     </div>
                     <span className="text-sm font-bold text-[#1A1A1A]">$15.00</span>
@@ -412,7 +412,7 @@ const Checkout = () => {
                       />
                       <div className="truncate">
                         <p className="font-semibold text-[#1A1A1A] truncate">{item.title}</p>
-                        <p className="text-xs text-[#74787C]">
+                        <p className="text-xs text-[#595D62]">
                           Qty: {item.quantity} &bull; {item.selectedSize}
                         </p>
                       </div>
@@ -425,7 +425,7 @@ const Checkout = () => {
               </div>
 
               {/* Price Calculations */}
-              <div className="space-y-2.5 pt-4 border-t border-gray-200 text-xs sm:text-sm text-[#74787C]">
+              <div className="space-y-2.5 pt-4 border-t border-gray-200 text-xs sm:text-sm text-[#595D62]">
                 <div className="flex justify-between">
                   <span>Subtotal</span>
                   <span className="font-semibold text-[#1A1A1A]">
@@ -452,7 +452,7 @@ const Checkout = () => {
                 </div>
                 <div className="flex justify-between text-base font-bold text-[#1A1A1A] pt-3 border-t border-gray-200">
                   <span>Total Order</span>
-                  <span className="text-xl text-[#E53E3E]">{formatCurrency(orderTotal)}</span>
+                  <span className="text-xl text-[#C53030]">{formatCurrency(orderTotal)}</span>
                 </div>
               </div>
 
@@ -558,7 +558,7 @@ const Checkout = () => {
                 {isSubmittingOrder ? "Processing Order..." : "Place Order Now"}
               </Button>
 
-              <p className="text-[11px] text-[#74787C] text-center leading-relaxed">
+              <p className="text-[11px] text-[#595D62] text-center leading-relaxed">
                 By clicking "Place Order Now", you agree to our terms of service and acknowledge that your order information will be saved securely.
               </p>
             </div>

@@ -136,7 +136,7 @@ const ProductDetails = () => {
       {/* Breadcrumb Header */}
       <div className="bg-[#F5F5F3] py-8 md:py-12 border-b border-gray-200">
         <Container>
-          <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-[#74787C]">
+          <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-[#595D62]">
             <Link to="/" className="hover:text-[#1A1A1A]">
               Home
             </Link>
@@ -191,7 +191,7 @@ const ProductDetails = () => {
             {/* Main Stage Image */}
             <div className="flex-1 w-full bg-[#F6F6F7] rounded-lg aspect-square flex items-center justify-center relative overflow-hidden shadow-xs">
               {product.badge && (
-                <span className="absolute top-4 left-4 z-10 bg-[#E53E3E] text-white text-xs font-bold uppercase px-3 py-1 rounded-sm shadow-xs">
+                <span className="absolute top-4 left-4 z-10 bg-[#C53030] text-white text-xs font-bold uppercase px-3 py-1 rounded-sm shadow-xs">
                   {product.badge}
                 </span>
               )}
@@ -225,7 +225,7 @@ const ProductDetails = () => {
           {/* Right Column: Product Meta, Pricing, Options */}
           <div className="space-y-6">
             <div>
-              <p className="text-xs sm:text-sm uppercase font-semibold text-[#E53E3E] tracking-widest mb-1.5">
+              <p className="text-xs sm:text-sm uppercase font-semibold text-[#C53030] tracking-widest mb-1.5">
                 {product.brand} &bull; {product.category}
               </p>
               <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#1A1A1A] font-Jost leading-tight">
@@ -253,19 +253,19 @@ const ProductDetails = () => {
                 {formatCurrency(product.price)}
               </span>
               {product.originalPrice && product.originalPrice > product.price && (
-                <span className="text-lg text-[#74787C] line-through">
+                <span className="text-lg text-[#595D62] line-through">
                   {formatCurrency(product.originalPrice)}
                 </span>
               )}
               {product.originalPrice && (
-                <span className="text-xs font-bold text-[#E53E3E] bg-red-50 px-2.5 py-1 rounded">
+                <span className="text-xs font-bold text-[#C53030] bg-red-50 px-2.5 py-1 rounded">
                   Save {formatCurrency(product.originalPrice - product.price)}
                 </span>
               )}
             </div>
 
             {/* Short Description */}
-            <p className="text-sm text-[#74787C] leading-relaxed">
+            <p className="text-sm text-[#595D62] leading-relaxed">
               {product.shortDescription || product.description}
             </p>
 
@@ -273,7 +273,7 @@ const ProductDetails = () => {
             {product.colors && product.colors.length > 0 && (
               <div>
                 <label className="block text-xs font-semibold uppercase tracking-wider text-[#1A1A1A] mb-2.5">
-                  Color: <span className="text-[#74787C] font-normal">{selectedColor}</span>
+                  Color: <span className="text-[#595D62] font-normal">{selectedColor}</span>
                 </label>
                 <div className="flex items-center gap-3">
                   {product.colors.map((c) => (
@@ -302,7 +302,7 @@ const ProductDetails = () => {
             {product.sizes && product.sizes.length > 0 && (
               <div>
                 <label className="block text-xs font-semibold uppercase tracking-wider text-[#1A1A1A] mb-2.5">
-                  Select Size: <span className="text-[#74787C] font-normal">{selectedSize}</span>
+                  Select Size: <span className="text-[#595D62] font-normal">{selectedSize}</span>
                 </label>
                 <div className="flex flex-wrap gap-2.5">
                   {product.sizes.map((s) => (
@@ -356,7 +356,7 @@ const ProductDetails = () => {
                   title={inWishlist ? "In Wishlist" : "Add to Wishlist"}
                   className={`p-2.5 sm:p-3 rounded-[3px] border transition-colors flex items-center justify-center cursor-pointer ${
                     inWishlist
-                      ? "border-[#E53E3E] text-[#E53E3E] bg-red-50"
+                      ? "border-[#E53E3E] text-[#C53030] bg-red-50"
                       : "border-gray-300 text-gray-700 hover:border-black"
                   }`}
                 >
@@ -390,17 +390,17 @@ const ProductDetails = () => {
             </div>
 
             {/* Reassurance Value Props */}
-            <div className="pt-4 border-t border-gray-100 space-y-2.5 text-xs text-[#74787C]">
+            <div className="pt-4 border-t border-gray-100 space-y-2.5 text-xs text-[#595D62]">
               <div className="flex items-center gap-2.5">
-                <FaShippingFast className="text-[#E53E3E] text-base shrink-0" />
+                <FaShippingFast className="text-[#C53030] text-base shrink-0" />
                 <span>Free worldwide shipping on orders over $150</span>
               </div>
               <div className="flex items-center gap-2.5">
-                <FaUndoAlt className="text-[#E53E3E] text-sm shrink-0" />
+                <FaUndoAlt className="text-[#C53030] text-sm shrink-0" />
                 <span>30 days free return & exchange guarantee</span>
               </div>
               <div className="flex items-center gap-2.5">
-                <FaShieldAlt className="text-[#E53E3E] text-sm shrink-0" />
+                <FaShieldAlt className="text-[#C53030] text-sm shrink-0" />
                 <span>256-bit SSL encrypted safe checkout</span>
               </div>
             </div>
@@ -421,8 +421,8 @@ const ProductDetails = () => {
                 onClick={() => setActiveTab(tab.id)}
                 className={`text-sm sm:text-base font-semibold pb-3 border-b-2 transition-colors cursor-pointer ${
                   activeTab === tab.id
-                    ? "border-[#E53E3E] text-[#E53E3E]"
-                    : "border-transparent text-[#74787C] hover:text-[#1A1A1A]"
+                    ? "border-[#E53E3E] text-[#C53030]"
+                    : "border-transparent text-[#595D62] hover:text-[#1A1A1A]"
                 }`}
               >
                 {tab.label}
@@ -430,7 +430,7 @@ const ProductDetails = () => {
             ))}
           </div>
 
-          <div className="py-6 text-sm text-[#74787C] leading-relaxed">
+          <div className="py-6 text-sm text-[#595D62] leading-relaxed">
             {activeTab === "description" && (
               <div className="space-y-4 max-w-3xl">
                 <p>{product.description}</p>
@@ -452,7 +452,7 @@ const ProductDetails = () => {
                           <td className="py-2.5 font-semibold text-[#1A1A1A] capitalize w-1/3">
                             {key.replace(/([A-Z])/g, " $1")}
                           </td>
-                          <td className="py-2.5 text-[#74787C]">{value}</td>
+                          <td className="py-2.5 text-[#595D62]">{value}</td>
                         </tr>
                       ))
                     ) : (
@@ -516,7 +516,7 @@ const ProductDetails = () => {
                     <span className="text-xs text-gray-500"> / 5.0</span>
                     <Rating value={product.rating} showCount={false} className="mt-1" />
                   </div>
-                  <div className="border-l border-gray-200 pl-4 text-xs text-[#74787C]">
+                  <div className="border-l border-gray-200 pl-4 text-xs text-[#595D62]">
                     Based on {product.reviewCount + customProductReviews.length} verified customer ratings and reviews.
                   </div>
                 </div>

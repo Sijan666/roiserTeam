@@ -173,7 +173,7 @@ const Shop = () => {
           <button
             type="button"
             onClick={handleResetFilters}
-            className="text-xs text-[#E53E3E] font-bold hover:underline cursor-pointer"
+            className="text-xs text-[#C53030] font-bold hover:underline cursor-pointer"
           >
             Reset All
           </button>
@@ -198,7 +198,7 @@ const Shop = () => {
                 }}
                 className={`w-full flex items-center justify-between py-1.5 px-2 rounded text-xs sm:text-sm transition-colors text-left cursor-pointer ${
                   isSelected
-                    ? "bg-red-50 text-[#E53E3E] font-bold"
+                    ? "bg-red-50 text-[#C53030] font-bold"
                     : "text-[#1A1A1A] hover:bg-gray-50"
                 }`}
               >
@@ -216,7 +216,7 @@ const Shop = () => {
           <h4 className="font-semibold text-base text-[#1A1A1A] uppercase tracking-wide">
             Max Price
           </h4>
-          <span className="text-xs font-bold text-[#E53E3E] bg-red-50 px-2 py-0.5 rounded">
+          <span className="text-xs font-bold text-[#C53030] bg-red-50 px-2 py-0.5 rounded">
             {formatCurrency(maxPrice)}
           </span>
         </div>
@@ -255,7 +255,7 @@ const Shop = () => {
               }}
               className={`w-full flex items-center justify-between py-1.5 px-2 rounded text-xs sm:text-sm capitalize transition-colors text-left cursor-pointer ${
                 selectedBrand === b
-                  ? "bg-red-50 text-[#E53E3E] font-bold"
+                  ? "bg-red-50 text-[#C53030] font-bold"
                   : "text-[#1A1A1A] hover:bg-gray-50"
               }`}
             >
@@ -282,7 +282,7 @@ const Shop = () => {
               }}
               className={`px-3 py-1.5 text-xs font-semibold rounded border transition-colors cursor-pointer ${
                 selectedSize === s
-                  ? "bg-[#E53E3E] text-white border-[#E53E3E]"
+                  ? "bg-[#C53030] text-white border-[#E53E3E]"
                   : "bg-white text-gray-700 border-gray-200 hover:border-gray-400"
               }`}
             >
@@ -314,11 +314,11 @@ const Shop = () => {
                   ? activeCategoryMeta?.name || "Shop"
                   : "Shop Catalog"}
               </h1>
-              <p className="text-xs sm:text-sm text-[#74787C] mt-1">
+              <p className="text-xs sm:text-sm text-[#595D62] mt-1">
                 Showing {filteredProducts.length} curated fashion items
               </p>
             </div>
-            <div className="flex items-center gap-2 text-xs sm:text-sm text-[#74787C]">
+            <div className="flex items-center gap-2 text-xs sm:text-sm text-[#595D62]">
               <Link to="/" className="hover:text-[#1A1A1A] transition-colors">
                 Home
               </Link>
@@ -327,7 +327,7 @@ const Shop = () => {
               {selectedCategory !== "all" && (
                 <>
                   <span>/</span>
-                  <span className="capitalize font-semibold text-[#E53E3E]">
+                  <span className="capitalize font-semibold text-[#C53030]">
                     {activeCategoryMeta?.name || selectedCategory}
                   </span>
                 </>
@@ -350,7 +350,7 @@ const Shop = () => {
             <FiFilter /> Filter & Sort
           </Button>
 
-          <span className="text-xs text-[#74787C]">
+          <span className="text-xs text-[#595D62]">
             {filteredProducts.length} items found
           </span>
         </div>
@@ -391,7 +391,7 @@ const Shop = () => {
           <main className="lg:col-span-3">
             {/* Top Toolbar: Sorting & View Mode */}
             <div className="bg-white border border-gray-200 rounded-md p-4 mb-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div className="flex items-center gap-4 text-xs sm:text-sm text-[#74787C]">
+              <div className="flex items-center gap-4 text-xs sm:text-sm text-[#595D62]">
                 {/* View toggles */}
                 <div className="flex items-center border border-gray-200 rounded p-1 gap-1">
                   <button
@@ -399,7 +399,7 @@ const Shop = () => {
                     onClick={() => setViewMode("grid")}
                     className={`p-1.5 rounded transition-colors ${
                       viewMode === "grid"
-                        ? "bg-[#E53E3E] text-white"
+                        ? "bg-[#C53030] text-white"
                         : "text-gray-500 hover:text-black"
                     }`}
                     title="Grid View"
@@ -411,7 +411,7 @@ const Shop = () => {
                     onClick={() => setViewMode("list")}
                     className={`p-1.5 rounded transition-colors ${
                       viewMode === "list"
-                        ? "bg-[#E53E3E] text-white"
+                        ? "bg-[#C53030] text-white"
                         : "text-gray-500 hover:text-black"
                     }`}
                     title="List View"
@@ -438,7 +438,7 @@ const Shop = () => {
 
               {/* Sort selector */}
               <div className="flex items-center gap-2">
-                <span className="text-xs text-[#74787C] whitespace-nowrap">
+                <span className="text-xs text-[#595D62] whitespace-nowrap">
                   Sort By:
                 </span>
                 <select
@@ -464,7 +464,7 @@ const Shop = () => {
                 <h3 className="text-xl font-bold text-[#1A1A1A] mb-2">
                   No matching products found
                 </h3>
-                <p className="text-sm text-[#74787C] max-w-md mx-auto mb-6">
+                <p className="text-sm text-[#595D62] max-w-md mx-auto mb-6">
                   We couldn't find any items matching your selected filters. Try broadening your criteria or reset the filters.
                 </p>
                 <Button onClick={handleResetFilters} variant="primary">
@@ -500,16 +500,16 @@ const Shop = () => {
                         />
                       </Link>
                       <div className="flex-1 min-w-0 text-center sm:text-left">
-                        <p className="text-xs uppercase text-[#74787C] font-semibold mb-1">
+                        <p className="text-xs uppercase text-[#595D62] font-semibold mb-1">
                           {product.brand} • {product.category}
                         </p>
                         <Link
                           to={`/product/${product.slug}`}
-                          className="text-lg font-bold text-[#1A1A1A] hover:text-[#E53E3E] transition-colors"
+                          className="text-lg font-bold text-[#1A1A1A] hover:text-[#C53030] transition-colors"
                         >
                           {product.title}
                         </Link>
-                        <p className="text-xs text-[#74787C] mt-2 mb-3 line-clamp-2">
+                        <p className="text-xs text-[#595D62] mt-2 mb-3 line-clamp-2">
                           {product.shortDescription || product.description}
                         </p>
                         <div className="flex items-center justify-center sm:justify-start gap-3">
@@ -536,7 +536,7 @@ const Shop = () => {
                           className={`px-4 py-2 text-xs font-semibold rounded uppercase tracking-wider transition-colors cursor-pointer ${
                             isOutOfStock
                               ? "bg-gray-200 text-gray-400 cursor-not-allowed"
-                              : "bg-[#E53E3E] text-white hover:bg-[#c93232]"
+                              : "bg-[#C53030] text-white hover:bg-[#c93232]"
                           }`}
                         >
                           {isOutOfStock ? "Sold Out" : "Add to Cart"}
@@ -546,7 +546,7 @@ const Shop = () => {
                           onClick={() => toggleWishlist(product)}
                           className={`px-4 py-2 text-xs font-semibold rounded border transition-colors flex items-center justify-center gap-1.5 cursor-pointer ${
                             inWishlist
-                              ? "border-[#E53E3E] text-[#E53E3E] bg-red-50"
+                              ? "border-[#E53E3E] text-[#C53030] bg-red-50"
                               : "border-gray-300 text-gray-700 hover:border-black"
                           }`}
                         >
@@ -593,7 +593,7 @@ const Shop = () => {
                       }}
                       className={`w-7 h-7 sm:w-9 sm:h-9 rounded text-xs font-semibold transition-colors cursor-pointer ${
                         currentPage === page
-                          ? "bg-[#E53E3E] text-white"
+                          ? "bg-[#C53030] text-white"
                           : "bg-white text-[#1A1A1A] border border-gray-200 hover:bg-gray-50"
                       }`}
                     >

@@ -40,13 +40,13 @@ const FAQ = () => {
       {/* Header Banner */}
       <div className="bg-[#F5F5F3] py-12 md:py-16 border-b border-gray-200">
         <Container className="text-center max-w-2xl">
-          <span className="text-xs font-bold text-[#E53E3E] uppercase tracking-widest block mb-2">
+          <span className="text-xs font-bold text-[#C53030] uppercase tracking-widest block mb-2">
             Help & Customer Support
           </span>
           <h1 className="text-3xl sm:text-4xl font-bold text-[#1A1A1A] font-Jost">
             Frequently Asked Questions
           </h1>
-          <p className="text-xs sm:text-sm text-[#74787C] mt-2 leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#595D62] mt-2 leading-relaxed">
             Everything you need to know about placing an order, garment care, and our 30-day worldwide guarantee.
           </p>
         </Container>
@@ -62,7 +62,7 @@ const FAQ = () => {
               onClick={() => setSelectedCategory(cat)}
               className={`px-4 py-2 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                 selectedCategory === cat
-                  ? "bg-[#E53E3E] text-white shadow-xs"
+                  ? "bg-[#C53030] text-white shadow-xs"
                   : "bg-gray-100 text-[#1A1A1A] hover:bg-gray-200"
               }`}
             >
@@ -84,18 +84,18 @@ const FAQ = () => {
                   <button
                     type="button"
                     onClick={() => setActiveFaq(isOpen ? null : faq.id)}
-                    className="w-full flex items-center justify-between p-4 sm:p-5 text-left font-semibold text-sm sm:text-base text-[#1A1A1A] hover:text-[#E53E3E] transition-colors gap-4"
+                    className="w-full flex items-center justify-between p-4 sm:p-5 text-left font-semibold text-sm sm:text-base text-[#1A1A1A] hover:text-[#C53030] transition-colors gap-4"
                   >
                     <span>{faq.question}</span>
                     <MdKeyboardArrowDown
                       className={`text-xl shrink-0 transition-transform duration-300 ${
-                        isOpen ? "rotate-180 text-[#E53E3E]" : "text-gray-400"
+                        isOpen ? "rotate-180 text-[#C53030]" : "text-gray-400"
                       }`}
                     />
                   </button>
 
                   {isOpen && (
-                    <div className="p-4 sm:p-5 pt-0 text-xs sm:text-sm text-[#74787C] leading-relaxed border-t border-gray-100 bg-[#FAFAFA]">
+                    <div className="p-4 sm:p-5 pt-0 text-xs sm:text-sm text-[#595D62] leading-relaxed border-t border-gray-100 bg-[#FAFAFA]">
                       {faq.answer}
                     </div>
                   )}
@@ -109,7 +109,7 @@ const FAQ = () => {
             <h3 className="text-xl font-bold text-[#1A1A1A] font-Jost uppercase tracking-wide">
               Still Have Questions?
             </h3>
-            <p className="text-xs text-[#74787C] leading-relaxed">
+            <p className="text-xs text-[#595D62] leading-relaxed">
               If your inquiry isn't covered in our FAQs, send our support team a direct note and we will reply within 24 hours.
             </p>
 

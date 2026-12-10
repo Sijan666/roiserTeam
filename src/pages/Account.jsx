@@ -47,7 +47,7 @@ const Account = () => {
               <h1 className="text-3xl sm:text-4xl font-bold text-[#1A1A1A] font-Jost">
                 My Account
               </h1>
-              <p className="text-xs sm:text-sm text-[#74787C] mt-1">
+              <p className="text-xs sm:text-sm text-[#595D62] mt-1">
                 Manage your profile, order receipts, and member activity
               </p>
             </div>
@@ -55,7 +55,7 @@ const Account = () => {
               {isAdmin && (
                 <Link
                   to="/admin"
-                  className="text-xs font-bold bg-[#E53E3E] text-white px-4 py-2 rounded shadow-sm hover:bg-[#C93232] transition"
+                  className="text-xs font-bold bg-[#C53030] text-white px-4 py-2 rounded shadow-sm hover:bg-[#C93232] transition"
                 >
                   Admin Control Panel
                 </Link>
@@ -63,7 +63,7 @@ const Account = () => {
               <button
                 type="button"
                 onClick={logout}
-                className="text-xs font-bold text-[#E53E3E] hover:underline cursor-pointer border border-[#E53E3E] px-4 py-2 rounded"
+                className="text-xs font-bold text-[#C53030] hover:underline cursor-pointer border border-[#E53E3E] px-4 py-2 rounded"
               >
                 Sign Out
               </button>
@@ -77,16 +77,16 @@ const Account = () => {
           {/* User Profile Card */}
           <div className="bg-white border border-gray-200 rounded-lg p-6 shadow-xs space-y-4">
             <div className="flex items-center gap-3 pb-4 border-b border-gray-100">
-              <div className="w-12 h-12 bg-red-50 text-[#E53E3E] rounded-full flex items-center justify-center text-xl font-bold">
+              <div className="w-12 h-12 bg-red-50 text-[#C53030] rounded-full flex items-center justify-center text-xl font-bold">
                 <FiUser />
               </div>
               <div>
                 <h3 className="font-bold text-base text-[#1A1A1A]">{user?.name}</h3>
-                <p className="text-xs text-[#74787C]">{user?.email}</p>
+                <p className="text-xs text-[#595D62]">{user?.email}</p>
               </div>
             </div>
 
-            <div className="space-y-2 text-xs text-[#74787C]">
+            <div className="space-y-2 text-xs text-[#595D62]">
               <div className="flex justify-between">
                 <span>Account Role:</span>
                 <span className="font-semibold text-[#1A1A1A] capitalize">{user?.role || "Customer"}</span>
@@ -99,7 +99,7 @@ const Account = () => {
               </div>
               <div className="flex justify-between">
                 <span>Total Orders:</span>
-                <span className="font-bold text-[#E53E3E]">{userOrders.length}</span>
+                <span className="font-bold text-[#C53030]">{userOrders.length}</span>
               </div>
             </div>
 
@@ -123,7 +123,7 @@ const Account = () => {
           <div className="lg:col-span-2 space-y-6">
             <div className="flex items-center justify-between pb-3 border-b border-gray-200">
               <h2 className="text-xl font-bold text-[#1A1A1A] font-Jost uppercase tracking-wide flex items-center gap-2">
-                <FiPackage className="text-[#E53E3E]" /> Order History ({userOrders.length})
+                <FiPackage className="text-[#C53030]" /> Order History ({userOrders.length})
               </h2>
             </div>
 
@@ -133,7 +133,7 @@ const Account = () => {
                   <FiShoppingBag />
                 </div>
                 <h3 className="text-lg font-bold text-[#1A1A1A] mb-1">No Orders Yet</h3>
-                <p className="text-xs sm:text-sm text-[#74787C] max-w-sm mx-auto mb-6">
+                <p className="text-xs sm:text-sm text-[#595D62] max-w-sm mx-auto mb-6">
                   You haven&apos;t placed any orders yet. Discover our curated collection and place your first order.
                 </p>
                 <Link to="/shop">
@@ -157,7 +157,7 @@ const Account = () => {
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-gray-100 text-xs">
                       <div>
-                        <span className="text-[#74787C]">Order ID: </span>
+                        <span className="text-[#595D62]">Order ID: </span>
                         <strong className="text-[#1A1A1A] font-bold">#{id}</strong>
                         {trackingNumber && (
                           <div className="mt-1">
@@ -171,7 +171,7 @@ const Account = () => {
                           </div>
                         )}
                       </div>
-                      <div className="text-[#74787C]">
+                      <div className="text-[#595D62]">
                         {new Date(order.createdAt).toLocaleDateString()} &bull;{" "}
                         <span className="capitalize font-semibold text-[#1A1A1A]">
                           {getOrderPaymentMethod(order).toUpperCase()}
@@ -196,7 +196,7 @@ const Account = () => {
                             />
                             <div className="truncate">
                               <p className="font-semibold text-[#1A1A1A] truncate">{item.title}</p>
-                              <p className="text-[11px] text-[#74787C]">
+                              <p className="text-[11px] text-[#595D62]">
                                 Qty: {item.quantity} &bull; {item.selectedSize}
                               </p>
                             </div>
@@ -210,8 +210,8 @@ const Account = () => {
 
                     <div className="pt-3 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2">
                       <div className="text-xs">
-                        <span className="text-[#74787C]">Order Total: </span>
-                        <strong className="text-base text-[#E53E3E] font-bold">
+                        <span className="text-[#595D62]">Order Total: </span>
+                        <strong className="text-base text-[#C53030] font-bold">
                           {formatCurrency(getOrderTotal(order))}
                         </strong>
                       </div>

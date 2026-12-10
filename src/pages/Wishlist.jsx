@@ -34,13 +34,13 @@ const Wishlist = () => {
           <title>My Wishlist | Roiser</title>
         </Helmet>
         <Container className="py-20 text-center">
-          <div className="w-24 h-24 bg-red-50 text-[#E53E3E] rounded-full flex items-center justify-center mx-auto mb-6">
+          <div className="w-24 h-24 bg-red-50 text-[#C53030] rounded-full flex items-center justify-center mx-auto mb-6">
             <FaHeart className="text-3xl" />
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold text-[#1A1A1A] font-Jost mb-3">
             Your Wishlist is Empty
           </h2>
-          <p className="text-sm text-[#74787C] max-w-md mx-auto mb-8">
+          <p className="text-sm text-[#595D62] max-w-md mx-auto mb-8">
             Explore our curated catalog and tap the heart icon on any product to save your dream pieces for later.
           </p>
           <Link to="/shop">
@@ -65,7 +65,7 @@ const Wishlist = () => {
           <h1 className="text-3xl sm:text-4xl font-bold text-[#1A1A1A] font-Jost">
             My Wishlist ({wishlistCount})
           </h1>
-          <p className="text-xs sm:text-sm text-[#74787C] mt-1">
+          <p className="text-xs sm:text-sm text-[#595D62] mt-1">
             Saved items you love, ready to be added to your cart anytime
           </p>
         </Container>
@@ -97,19 +97,19 @@ const Wishlist = () => {
 
                 {/* Info */}
                 <div className="p-4 flex flex-col flex-grow">
-                  <p className="text-[11px] uppercase font-medium text-[#74787C] tracking-wider mb-1">
+                  <p className="text-[11px] uppercase font-medium text-[#595D62] tracking-wider mb-1">
                     {item.brand || item.category || "Authentic"}
                   </p>
                   <Link
                     to={productSlug ? `/product/${productSlug}` : "#"}
-                    className="font-semibold text-sm text-[#1A1A1A] hover:text-[#E53E3E] transition-colors line-clamp-2 mb-2 leading-snug"
+                    className="font-semibold text-sm text-[#1A1A1A] hover:text-[#C53030] transition-colors line-clamp-2 mb-2 leading-snug"
                   >
                     {item.title || "Untitled Product"}
                   </Link>
                   <p className="font-bold text-base text-[#1A1A1A] mb-4">
                     {formatCurrency(itemPrice)}
                     {originalPrice && originalPrice > itemPrice && (
-                      <span className="ml-2 text-xs text-[#74787C] line-through font-normal">
+                      <span className="ml-2 text-xs text-[#595D62] line-through font-normal">
                         {formatCurrency(originalPrice)}
                       </span>
                     )}
@@ -120,14 +120,14 @@ const Wishlist = () => {
                     <button
                       type="button"
                       onClick={() => handleMoveToCart(item)}
-                      className="flex-1 flex items-center justify-center gap-1.5 bg-[#E53E3E] hover:bg-[#c53030] text-white text-xs font-semibold py-2.5 px-3 rounded transition-colors cursor-pointer"
+                      className="flex-1 flex items-center justify-center gap-1.5 bg-[#C53030] hover:bg-[#c53030] text-white text-xs font-semibold py-2.5 px-3 rounded transition-colors cursor-pointer"
                     >
                       <FaShoppingBag className="text-xs" /> Move to Cart
                     </button>
                     <button
                       type="button"
                       onClick={() => removeFromWishlist(item.id)}
-                      className="w-10 h-10 border border-gray-200 rounded flex items-center justify-center text-gray-400 hover:text-[#E53E3E] hover:border-[#E53E3E] transition-colors shrink-0 cursor-pointer"
+                      className="w-10 h-10 border border-gray-200 rounded flex items-center justify-center text-gray-400 hover:text-[#C53030] hover:border-[#E53E3E] transition-colors shrink-0 cursor-pointer"
                       title="Remove"
                     >
                       <FaTrashAlt className="text-xs" />
@@ -148,7 +148,7 @@ const Wishlist = () => {
           <button
             type="button"
             onClick={clearWishlist}
-            className="text-xs text-[#74787C] hover:text-[#E53E3E] underline font-medium"
+            className="text-xs text-[#595D62] hover:text-[#C53030] underline font-medium"
           >
             Clear Wishlist
           </button>
