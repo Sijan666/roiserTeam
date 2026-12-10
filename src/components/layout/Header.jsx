@@ -55,13 +55,11 @@ const NavigationLinks = ({ mobile = false, pathname, category, onNavigate }) => 
             onClick={mobile ? onNavigate : undefined}
             className={
               mobile
-                ? `block border-b border-gray-800/50 py-2.5 text-sm font-semibold transition-colors hover:text-[#E53E3E] ${
-                    active ? "text-[#E53E3E]" : "text-white"
-                  }`
+                ? `block border-b border-gray-800/50 py-2.5 text-sm font-semibold text-white transition-colors hover:text-[#C53030]`
                 : `flex items-center px-3 py-3.5 text-xs font-semibold tracking-wider transition-colors duration-200 lg:px-4 lg:text-sm ${
                     active
-                      ? "bg-black/40 text-[#E53E3E]"
-                      : "text-white/90 hover:text-[#E53E3E]"
+                      ? "bg-black/40 text-white"
+                      : "text-white/90 hover:text-[#C53030]"
                   }`
             }
           >
@@ -188,7 +186,7 @@ const Header = () => {
                   onClick={() => setIsCategoryOpen((open) => !open)}
                   aria-expanded={isCategoryOpen}
                   aria-controls="header-category-menu"
-                  className="flex items-center gap-1.5 px-2 py-1 text-xs font-semibold text-[#1A1A1A] transition-colors hover:text-[#E53E3E] focus-visible:outline-2 focus-visible:outline-[#E53E3E]"
+                  className="flex items-center gap-1.5 px-2 py-1 text-xs font-semibold text-[#1A1A1A] transition-colors hover:text-[#C53030] focus-visible:outline-2 focus-visible:outline-[#E53E3E]"
                 >
                   <span className="max-w-27.5 truncate">
                     {selectedCategoryName}
@@ -223,7 +221,7 @@ const Header = () => {
                           }}
                           className={`flex w-full items-center justify-between gap-3 px-3 py-2 text-left text-xs transition-colors ${
                             selectedCategory === category.slug
-                              ? "bg-red-50 font-bold text-[#E53E3E]"
+                              ? "bg-red-50 font-bold text-[#C53030]"
                               : "text-gray-700 hover:bg-gray-50"
                           }`}
                         >
@@ -268,7 +266,7 @@ const Header = () => {
 
               <button
                 type="submit"
-                className="flex shrink-0 items-center gap-1.5 rounded-[3px] bg-[#E53E3E] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#C93232] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E53E3E]"
+                className="flex shrink-0 items-center gap-1.5 rounded-[3px] bg-[#C53030] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#C93232] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E53E3E]"
               >
                 <FiSearch className="text-sm" aria-hidden="true" />
                 <span>Search</span>
@@ -292,20 +290,20 @@ const Header = () => {
               type="button"
               onClick={() => setIsMobileMenuOpen(true)}
               aria-label="Open search"
-              className="grid size-9 place-items-center text-gray-700 transition-colors hover:text-[#E53E3E] focus-visible:outline focus-visible:outline-[#E53E3E] sm:size-10 lg:hidden"
+              className="grid size-9 place-items-center text-gray-700 transition-colors hover:text-[#C53030] focus-visible:outline focus-visible:outline-[#E53E3E] sm:size-10 lg:hidden"
             >
               <FiSearch className="text-lg" aria-hidden="true" />
             </button>
 
             <a
               href="tel:+25821592159"
-              className="hidden items-center gap-3 border-r border-gray-200 pr-5 text-[#1A1A1A] transition-colors hover:text-[#E53E3E] 2xl:flex"
+              className="hidden items-center gap-3 border-r border-gray-200 pr-5 text-[#1A1A1A] transition-colors hover:text-[#C53030] 2xl:flex"
             >
               <span className="flex size-10 items-center justify-center rounded-full bg-[#F5F6F2]">
                 <FiPhone className="text-base" aria-hidden="true" />
               </span>
               <span>
-                <span className="block text-[11px] uppercase tracking-wide text-[#74787C]">
+                <span className="block text-[11px] uppercase tracking-wide text-[#595D62]">
                   Call us 24/7
                 </span>
                 <span className="block text-sm font-semibold">
@@ -318,18 +316,18 @@ const Header = () => {
               to="/wishlist"
               aria-label={`View wishlist${wishlistCount ? `, ${wishlistCount} items` : ""}`}
               title="View wishlist"
-              className="relative grid size-9 place-items-center text-gray-700 transition-colors hover:text-[#E53E3E] focus-visible:outline focus-visible:outline-[#E53E3E] sm:size-10"
+              className="relative grid size-9 place-items-center text-gray-700 transition-colors hover:text-[#C53030] focus-visible:outline focus-visible:outline-[#E53E3E] sm:size-10"
             >
               {wishlistCount > 0 ? (
                 <FaHeart
-                  className="text-lg text-[#E53E3E] sm:text-xl"
+                  className="text-lg text-[#C53030] sm:text-xl"
                   aria-hidden="true"
                 />
               ) : (
                 <FaRegHeart className="text-lg sm:text-xl" aria-hidden="true" />
               )}
               {wishlistCount > 0 && (
-                <span className="absolute right-0 top-0 flex size-4 items-center justify-center rounded-full bg-[#E53E3E] text-[9px] font-bold text-white">
+                <span className="absolute right-0 top-0 flex size-4 items-center justify-center rounded-full bg-[#C53030] text-[9px] font-bold text-white">
                   {wishlistCount > 99 ? "99+" : wishlistCount}
                 </span>
               )}
@@ -340,7 +338,7 @@ const Header = () => {
               onClick={openCart}
               aria-label={`Open shopping cart${cartCount ? `, ${cartCount} items` : ""}`}
               title="Open shopping cart"
-              className="group flex items-center gap-1.5 text-left text-gray-700 transition-colors hover:text-[#E53E3E]"
+              className="group flex items-center gap-1.5 text-left text-gray-700 transition-colors hover:text-[#C53030]"
             >
               <span className="relative grid size-9 place-items-center sm:size-10">
                 <BiShoppingBag
@@ -348,13 +346,13 @@ const Header = () => {
                   aria-hidden="true"
                 />
                 {cartCount > 0 && (
-                  <span className="absolute right-0 top-0 flex size-4 items-center justify-center rounded-full bg-[#E53E3E] text-[9px] font-bold text-white">
+                  <span className="absolute right-0 top-0 flex size-4 items-center justify-center rounded-full bg-[#C53030] text-[9px] font-bold text-white">
                     {cartCount > 99 ? "99+" : cartCount}
                   </span>
                 )}
               </span>
               <span className="hidden text-left lg:block">
-                <span className="mb-1 block text-[11px] leading-none text-[#74787C]">
+                <span className="mb-1 block text-[11px] leading-none text-[#595D62]">
                   Your cart
                 </span>
                 <span className="block text-sm font-semibold leading-none text-[#1A1A1A]">
@@ -366,7 +364,7 @@ const Header = () => {
             <button
               type="button"
               onClick={() => setIsMobileMenuOpen((open) => !open)}
-              className="grid size-9 place-items-center text-gray-700 transition-colors hover:text-[#E53E3E] focus-visible:outline-2 focus-visible:outline-[#E53E3E] sm:size-10 lg:hidden"
+              className="grid size-9 place-items-center text-gray-700 transition-colors hover:text-[#C53030] focus-visible:outline-2 focus-visible:outline-[#E53E3E] sm:size-10 lg:hidden"
               aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={isMobileMenuOpen}
               aria-controls="mobile-navigation"
@@ -393,12 +391,12 @@ const Header = () => {
             />
             <Link
               to="/shop"
-              className="flex items-center gap-2 rounded-sm bg-[#E53E3E] px-4 py-2 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#C93232] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="flex items-center gap-2 rounded-sm bg-[#C53030] px-4 py-2 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#C93232] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               <span>
                 {banners.announcement?.saleButtonText || "Get 30% off today"}
               </span>
-              <span className="rounded-full bg-white px-1.5 py-0.5 text-[10px] text-[#E53E3E]">
+              <span className="rounded-full bg-white px-1.5 py-0.5 text-[10px] text-[#C53030]">
                 SALE
               </span>
             </Link>

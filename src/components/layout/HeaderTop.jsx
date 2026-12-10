@@ -21,7 +21,7 @@ const HeaderTop = () => {
   };
 
   return (
-    <div className="bg-[#E53E3E] py-2 hidden lg:block text-white">
+    <div className="bg-[#C53030] py-2 hidden lg:block text-white">
       <Container>
         <div className="flex justify-between items-center text-xs font-medium font-Jost">
           {/* Left Navigation */}
@@ -44,7 +44,7 @@ const HeaderTop = () => {
               >
                 {isAuthenticated ? (
                   <>
-                    <div className="px-3 py-2 border-b border-gray-100 text-[#74787C]">
+                    <div className="px-3 py-2 border-b border-gray-100 text-[#595D62]">
                       Signed in as <br />
                       <strong className="text-[#1A1A1A]">{user.email}</strong>
                     </div>
@@ -59,10 +59,10 @@ const HeaderTop = () => {
                       <PopoverButton
                         as={Link}
                         to="/admin"
-                        className="px-3 py-2 hover:bg-red-50 rounded transition-colors text-[#E53E3E] font-semibold flex items-center justify-between"
+                        className="px-3 py-2 hover:bg-red-50 rounded transition-colors text-[#C53030] font-semibold flex items-center justify-between"
                       >
                         <span>Admin Dashboard</span>
-                        <span className="rounded bg-red-100 px-1.5 py-0.2 text-[10px] uppercase font-bold text-[#E53E3E]">
+                        <span className="rounded bg-red-100 px-1.5 py-0.2 text-[10px] uppercase font-bold text-[#C53030]">
                           Admin
                         </span>
                       </PopoverButton>
@@ -85,7 +85,7 @@ const HeaderTop = () => {
                       as="button"
                       type="button"
                       onClick={handleLogout}
-                      className="text-left px-3 py-2 text-[#E53E3E] hover:bg-red-50 rounded transition-colors"
+                      className="text-left px-3 py-2 text-[#C53030] hover:bg-red-50 rounded transition-colors"
                     >
                       Sign Out
                     </PopoverButton>
@@ -118,7 +118,7 @@ const HeaderTop = () => {
               >
                 Wishlist
                 {wishlistCount > 0 && (
-                  <span className="bg-white text-[#E53E3E] text-[10px] font-bold px-1.5 py-0.2 rounded-full">
+                  <span className="bg-white text-[#C53030] text-[10px] font-bold px-1.5 py-0.2 rounded-full">
                     {wishlistCount}
                   </span>
                 )}
@@ -166,7 +166,7 @@ const HeaderTop = () => {
                     onClick={() => setCurrency(curr.code)}
                     className={`text-left px-3 py-1.5 rounded transition-colors flex items-center justify-between cursor-pointer ${
                       currency === curr.code
-                        ? "bg-red-50 text-[#E53E3E] font-bold"
+                        ? "bg-red-50 text-[#C53030] font-bold"
                         : "hover:bg-gray-50 text-gray-700"
                     }`}
                   >

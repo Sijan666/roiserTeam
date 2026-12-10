@@ -61,11 +61,11 @@ export const SearchDropdown = ({
                       />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <h4 className="truncate text-sm font-medium text-gray-900 group-hover:text-[#E53E3E]">
+                      <h4 className="truncate text-sm font-medium text-gray-900 group-hover:text-[#C53030]">
                         {product.title}
                       </h4>
                       <div className="mt-0.5 flex items-center gap-2 text-xs">
-                        <span className="font-semibold text-[#E53E3E]">
+                        <span className="font-semibold text-[#C53030]">
                           {formatPrice(product.price)}
                         </span>
                         {product.category && (
@@ -91,7 +91,7 @@ export const SearchDropdown = ({
             <button
               type="button"
               onClick={onViewAll}
-              className="flex w-full items-center justify-center gap-1.5 rounded-md bg-gray-50 py-2.5 text-xs font-semibold text-[#E53E3E] transition-colors hover:bg-red-50 hover:text-[#C93232]"
+              className="flex w-full items-center justify-center gap-1.5 rounded-md bg-gray-50 py-2.5 text-xs font-semibold text-[#C53030] transition-colors hover:bg-red-50 hover:text-[#C93232]"
             >
               <span>View all {totalResultsCount} results for "{query}"</span>
               <FiArrowRight className="text-sm" />

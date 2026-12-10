@@ -52,7 +52,7 @@ const CartDrawer = () => {
           {/* Header */}
           <div className="flex shrink-0 items-center justify-between border-b border-gray-100 px-4 pb-4 pt-[calc(1rem+env(safe-area-inset-top))] sm:p-5">
             <div className="flex min-w-0 items-center gap-2">
-              <FiShoppingBag className="text-[#E53E3E] text-xl" />
+              <FiShoppingBag className="text-[#C53030] text-xl" />
               <h3 className="truncate font-Jost text-base font-semibold text-[#1A1A1A] sm:text-lg">
                 Shopping Cart ({cartCount})
               </h3>
@@ -77,7 +77,7 @@ const CartDrawer = () => {
                 <h4 className="text-lg font-semibold text-[#1A1A1A] mb-1">
                   Your cart is empty
                 </h4>
-                <p className="text-sm text-[#74787C] max-w-[240px] mb-6">
+                <p className="text-sm text-[#595D62] max-w-[240px] mb-6">
                   Looks like you haven't added anything to your cart yet.
                 </p>
                 <Button
@@ -114,11 +114,11 @@ const CartDrawer = () => {
                     <Link
                       to={`/product/${item.slug}`}
                       onClick={closeCart}
-                      className="font-medium text-sm text-[#1A1A1A] hover:text-[#E53E3E] transition-colors line-clamp-1"
+                      className="font-medium text-sm text-[#1A1A1A] hover:text-[#C53030] transition-colors line-clamp-1"
                     >
                       {item.title}
                     </Link>
-                    <div className="mb-2 mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-[#74787C] sm:text-xs">
+                    <div className="mb-2 mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-[#595D62] sm:text-xs">
                       <span className="break-words">Size: {item.selectedSize}</span>
                       <span aria-hidden="true">•</span>
                       <span className="break-words">Color: {item.selectedColor}</span>
@@ -179,7 +179,7 @@ const CartDrawer = () => {
                         item.selectedColor
                       )
                     }
-                    className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full p-1 text-gray-400 transition-colors hover:text-[#E53E3E]"
+                    className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full p-1 text-gray-400 transition-colors hover:text-[#C53030]"
                   >
                     <FiTrash2 className="text-base" />
                   </button>
@@ -192,13 +192,13 @@ const CartDrawer = () => {
           {cart.length > 0 && (
             <div className="shrink-0 space-y-3 border-t border-gray-100 bg-[#FBFBFA] px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-4 sm:space-y-4 sm:p-5">
               <div className="space-y-1.5">
-                <div className="flex justify-between items-center text-sm text-[#74787C]">
+                <div className="flex justify-between items-center text-sm text-[#595D62]">
                   <span>Subtotal</span>
                   <span className="font-semibold text-base text-[#1A1A1A]">
                     {formatCurrency(cartSubtotal)}
                   </span>
                 </div>
-                <p className="text-xs text-[#74787C]">
+                <p className="text-xs text-[#595D62]">
                   Shipping and taxes calculated at checkout.
                 </p>
               </div>

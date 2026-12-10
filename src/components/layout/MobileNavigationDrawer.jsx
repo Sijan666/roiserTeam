@@ -80,7 +80,7 @@ const MobileNavigationDrawer = ({
     "flex min-h-11 min-w-0 items-center justify-between gap-2",
     "rounded-xl border border-[#E5E5E5] bg-white px-3 py-2",
     "text-xs font-semibold text-[#1A1A1A] transition-colors",
-    "hover:border-[#E53E3E] hover:text-[#E53E3E]",
+    "hover:border-[#E53E3E] hover:text-[#C53030]",
   ].join(" ");
   const authActionClass = [
     "flex h-11 min-h-11 w-full items-center justify-center rounded-full border",
@@ -161,7 +161,7 @@ const MobileNavigationDrawer = ({
                     </label>
                     <FiSearch
                       aria-hidden="true"
-                      className="ml-2 shrink-0 text-[#74787C]"
+                      className="ml-2 shrink-0 text-[#595D62]"
                     />
                     <input
                       id="mobile-product-search"
@@ -179,7 +179,7 @@ const MobileNavigationDrawer = ({
                     <button
                       type="submit"
                       aria-label="Search"
-                      className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[#E53E3E] text-white transition-colors hover:bg-[#C93232]"
+                      className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[#C53030] text-white transition-colors hover:bg-[#C93232]"
                     >
                       <FiArrowRight />
                     </button>
@@ -200,7 +200,7 @@ const MobileNavigationDrawer = ({
 
               <div className="flex-1 space-y-6 overflow-y-auto px-5 py-4">
                 <section>
-                  <p className="mb-2 font-[Geist_Mono] text-[10px] uppercase tracking-[0.18em] text-[#74787C]">
+                  <p className="mb-2 font-[Geist_Mono] text-[10px] uppercase tracking-[0.18em] text-[#595D62]">
                     Discover Roiser
                   </p>
                   <nav aria-label="Mobile navigation" className="space-y-1">
@@ -225,13 +225,13 @@ const MobileNavigationDrawer = ({
                           aria-current={active ? "page" : undefined}
                           className={`flex min-h-11 items-center justify-between rounded-xl px-3 text-sm font-semibold transition-colors ${
                             active
-                              ? "bg-red-50 text-[#E53E3E]"
+                              ? "bg-red-50 text-[#C53030]"
                               : "text-[#1A1A1A] hover:bg-[#F6F6F6]"
                           }`}
                         >
                           <span className="flex items-center gap-2">
                             {active && (
-                              <span className="h-1.5 w-1.5 rounded-full bg-[#E53E3E]" />
+                              <span className="h-1.5 w-1.5 rounded-full bg-[#C53030]" />
                             )}
                             {label}
                           </span>
@@ -250,7 +250,7 @@ const MobileNavigationDrawer = ({
                           onClick={onClose}
                           className={`rounded-xl border px-2 py-2.5 text-center text-[11px] font-semibold transition-colors ${
                             activeCategory === link.category
-                              ? "border-[#E53E3E] bg-red-50 text-[#E53E3E]"
+                              ? "border-[#E53E3E] bg-red-50 text-[#C53030]"
                               : "border-[#E5E5E5] text-[#1A1A1A] hover:border-[#E53E3E]"
                           }`}
                         >
@@ -261,7 +261,7 @@ const MobileNavigationDrawer = ({
                 </section>
 
                 <section>
-                  <p className="mb-2 font-[Geist_Mono] text-[10px] uppercase tracking-[0.18em] text-[#74787C]">
+                  <p className="mb-2 font-[Geist_Mono] text-[10px] uppercase tracking-[0.18em] text-[#595D62]">
                     {isAuthenticated ? "Your account" : "Member access"}
                   </p>
 
@@ -270,7 +270,7 @@ const MobileNavigationDrawer = ({
                       <p className="truncate text-sm font-semibold text-[#1A1A1A]">
                         {user?.name}
                       </p>
-                      <p className="truncate text-xs text-[#74787C]">
+                      <p className="truncate text-xs text-[#595D62]">
                         {user?.email}
                       </p>
                     </div>
@@ -279,14 +279,14 @@ const MobileNavigationDrawer = ({
                       <Link
                         to="/login"
                         onClick={onClose}
-                        className={`${authActionClass} border-[#1A1A1A] bg-[#1A1A1A] text-white hover:border-[#E53E3E] hover:bg-[#E53E3E]`}
+                        className={`${authActionClass} border-[#1A1A1A] bg-[#1A1A1A] text-white hover:border-[#E53E3E] hover:bg-[#C53030]`}
                       >
                         Sign In
                       </Link>
                       <Link
                         to="/signup"
                         onClick={onClose}
-                        className={`${authActionClass} border-[#1A1A1A] bg-white text-[#1A1A1A] hover:bg-[#F6F6F6] hover:text-[#E53E3E]`}
+                        className={`${authActionClass} border-[#1A1A1A] bg-white text-[#1A1A1A] hover:bg-[#F6F6F6] hover:text-[#C53030]`}
                       >
                         Create Account
                       </Link>
@@ -332,7 +332,7 @@ const MobileNavigationDrawer = ({
                       <span className="flex items-center gap-2">
                         <FaRegHeart /> Wishlist
                       </span>
-                      <span className="rounded-full bg-red-50 px-2 py-0.5 text-[10px] text-[#E53E3E]">
+                      <span className="rounded-full bg-red-50 px-2 py-0.5 text-[10px] text-[#C53030]">
                         {wishlistCount}
                       </span>
                     </Link>
@@ -348,7 +348,7 @@ const MobileNavigationDrawer = ({
                       <span className="flex items-center gap-2">
                         <FiShoppingBag /> Cart
                       </span>
-                      <span className="rounded-full bg-red-50 px-2 py-0.5 text-[10px] text-[#E53E3E]">
+                      <span className="rounded-full bg-red-50 px-2 py-0.5 text-[10px] text-[#C53030]">
                         {cartCount}
                       </span>
                     </button>
@@ -364,7 +364,7 @@ const MobileNavigationDrawer = ({
                 </section>
 
                 <section>
-                  <p className="mb-2 font-[Geist_Mono] text-[10px] uppercase tracking-[0.18em] text-[#74787C]">
+                  <p className="mb-2 font-[Geist_Mono] text-[10px] uppercase tracking-[0.18em] text-[#595D62]">
                     Preferences &amp; support
                   </p>
                   <label
@@ -408,7 +408,7 @@ const MobileNavigationDrawer = ({
                     </Link>
                   </div>
 
-                  <p className="mt-3 text-[11px] leading-5 text-[#74787C]">
+                  <p className="mt-3 text-[11px] leading-5 text-[#595D62]">
                     Support hours: Mon–Fri 8am–6pm · Sat 9am–5pm
                   </p>
                 </section>
@@ -424,18 +424,18 @@ const MobileNavigationDrawer = ({
                     onClose();
                     navigate("/");
                   }}
-                  className="min-h-11 w-full rounded-xl border border-[#E5E5E5] text-sm font-semibold text-[#1A1A1A] transition-colors hover:border-[#E53E3E] hover:text-[#E53E3E]"
+                  className="min-h-11 w-full rounded-xl border border-[#E5E5E5] text-sm font-semibold text-[#1A1A1A] transition-colors hover:border-[#E53E3E] hover:text-[#C53030]"
                 >
                   Sign Out
                 </button>
               ) : (
                 <div className="flex items-center justify-between gap-3 text-xs">
-                  <span className="text-[#74787C]">
+                  <span className="text-[#595D62]">
                     Questions? We’re here to help.
                   </span>
                   <a
                     href="mailto:concierge@roiser-fashion.com"
-                    className="font-semibold text-[#E53E3E]"
+                    className="font-semibold text-[#C53030]"
                   >
                     Contact support
                   </a>

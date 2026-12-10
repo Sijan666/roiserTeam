@@ -97,7 +97,7 @@ const BackToTop = () => {
             className="transition-[stroke-dashoffset] duration-100 motion-reduce:transition-none"
           />
         </svg>
-        <span className="relative grid size-9 place-items-center rounded-full bg-[#FFF3F3] text-[#E53E3E] transition-colors duration-300 group-hover:bg-[#E53E3E] group-hover:text-white motion-reduce:transition-none sm:size-11">
+        <span className="relative grid size-9 place-items-center rounded-full bg-[#FFF3F3] text-[#C53030] transition-colors duration-300 group-hover:bg-[#C53030] group-hover:text-white motion-reduce:transition-none sm:size-11">
           <FiArrowUp
             aria-hidden="true"
             className="text-lg"

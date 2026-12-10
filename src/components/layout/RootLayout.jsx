@@ -36,7 +36,7 @@ const ToastNotification = ({ message }) => {
         isVisible ? "toast-enter" : "toast-exit"
       }`}
     >
-      <FiCheckCircle className="shrink-0 text-lg text-[#E53E3E]" />
+      <FiCheckCircle className="shrink-0 text-lg text-[#C53030]" />
       <span className="min-w-0 break-words text-sm font-medium leading-snug">
         {displayedMessage}
       </span>
@@ -63,7 +63,7 @@ const RootLayout = () => {
       <div>
         <HeaderTop />
         <Header />
-        <main>
+        <main id="main-content">
           <div key={pathname} className="site-page-enter">
             <Outlet />
           </div>
