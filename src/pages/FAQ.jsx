@@ -30,10 +30,10 @@ const FAQ = () => {
   return (
     <>
       <Helmet>
-        <title>Frequently Asked Questions (FAQ) | Roiser</title>
+        <title>Fashion Store FAQs | Roiser Ecommerce</title>
         <meta
           name="description"
-          content="Answers to questions regarding shipping speeds, returns, international duties, sizing, and order payments at Roiser."
+          content="Find answers about Roiser Ecommerce orders, fashion sizing, shipping, returns, payment options, and shopping support."
         />
       </Helmet>
 

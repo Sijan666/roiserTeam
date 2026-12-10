@@ -61,7 +61,7 @@ const HomeHero = ({ categories = [] }) => {
               </h1>
               <p className="mt-5 max-w-sm text-base leading-7 text-white">
                 {banners.heroBanner?.subheading ||
-                  "Discover considered silhouettes, beautiful details, and pieces made to feel like you."}
+                  "Roiser Ecommerce brings considered silhouettes, beautiful details, and pieces made to feel like you."}
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
                 <Link

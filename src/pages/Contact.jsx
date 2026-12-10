@@ -58,8 +58,11 @@ const Contact = () => {
   return (
     <>
       <Helmet>
-        <title>Contact Customer Concierge | Roiser</title>
-        <meta name="description" content="Contact Roiser customer support for order help, shipping, returns, and sizing assistance." />
+        <title>Customer Support | Roiser Ecommerce</title>
+        <meta
+          name="description"
+          content="Contact Roiser Ecommerce for help with fashion orders, shipping, returns, sizing, and product questions."
+        />
       </Helmet>
 
       <main className="overflow-x-clip bg-white">

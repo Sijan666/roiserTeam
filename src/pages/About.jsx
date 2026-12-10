@@ -34,8 +34,11 @@ const About = () => {
   return (
     <>
       <Helmet>
-        <title>About Roiser | Modern Fashion Store</title>
-        <meta name="description" content="Learn about Roiser and explore a curated edit of fashion, accessories and everyday styles." />
+        <title>About Our Fashion Story | Roiser Ecommerce</title>
+        <meta
+          name="description"
+          content="Learn about Roiser Ecommerce and our curated collection of modern fashion, clothing, accessories, and everyday styles."
+        />
       </Helmet>
 
       <main className="overflow-x-clip bg-white">

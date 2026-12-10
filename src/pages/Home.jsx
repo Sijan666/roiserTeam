@@ -44,7 +44,11 @@ const Home = () => {
     return (
       <>
         <Helmet>
-          <title>Roiser | Modern eCommerce Fashion Store</title>
+          <title>Fashion, Clothing & Accessories | Roiser Ecommerce</title>
+          <meta
+            name="description"
+            content="Discover curated fashion, modern clothing, and standout accessories at Roiser Ecommerce, your destination for everyday style."
+          />
         </Helmet>
         <CatalogStatus loading={loading} error={error} onRetry={retry} />
       </>
@@ -54,10 +58,10 @@ const Home = () => {
   return (
     <>
       <Helmet>
-        <title>Roiser | Modern eCommerce Fashion Store</title>
+        <title>Fashion, Clothing & Accessories | Roiser Ecommerce</title>
         <meta
           name="description"
-          content="Explore curated fashion, trending apparel, statement jewelry, and premium outerwear at Roiser."
+          content="Discover curated fashion, modern clothing, and standout accessories at Roiser Ecommerce, your destination for everyday style."
         />
       </Helmet>
 
