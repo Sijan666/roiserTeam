@@ -66,7 +66,7 @@ const ProductCard = ({ product, className = "" }) => {
                 </Badge>
               )}
               {hasDiscount && discountPercent > 0 && (
-                <span className="rounded bg-[#E53E3E] px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-white shadow-xs sm:px-2 sm:text-[11px]">
+                <span className="rounded bg-[#C53030] px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-white shadow-xs sm:px-2 sm:text-[11px]">
                   -{discountPercent}%
                 </span>
               )}
@@ -83,7 +83,7 @@ const ProductCard = ({ product, className = "" }) => {
             onClick={handleToggleWishlist}
             className={`flex h-7 w-7 items-center justify-center rounded-full backdrop-blur-md transition-all duration-200 shadow-xs sm:h-8 sm:w-8 ${
               inWishlist
-                ? "bg-[#E53E3E] text-white"
+                ? "bg-[#C53030] text-white"
                 : "bg-white/90 text-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-white"
             }`}
           >
@@ -110,6 +110,9 @@ const ProductCard = ({ product, className = "" }) => {
           src={product.image}
           alt={product.title}
           loading="lazy"
+          decoding="async"
+          width="500"
+          height="625"
           className={`h-full w-full object-contain p-3 sm:p-4 ${
             isOutOfStock ? "opacity-60 grayscale-30" : ""
           }`}
@@ -124,7 +127,7 @@ const ProductCard = ({ product, className = "" }) => {
             className={`flex w-full items-center justify-center gap-2 rounded-lg py-2.5 text-xs font-semibold uppercase tracking-wider shadow-md backdrop-blur-md transition-colors ${
               isOutOfStock
                 ? "cursor-not-allowed bg-neutral-200/95 text-neutral-500"
-                : "bg-[#1A1A1A]/95 text-white hover:bg-[#E53E3E] cursor-pointer"
+                : "bg-[#1A1A1A]/95 text-white hover:bg-[#C53030] cursor-pointer"
             }`}
           >
             <FaShoppingBag className="text-xs" />
@@ -145,7 +148,7 @@ const ProductCard = ({ product, className = "" }) => {
           <Link
             to={`/product/${product.slug}`}
             onClick={(e) => e.stopPropagation()}
-            className="mb-1.5 block line-clamp-1 font-Jost text-xs font-semibold text-[#1A1A1A] transition-colors hover:text-[#E53E3E] sm:text-sm md:text-[15px]"
+            className="mb-1.5 block line-clamp-1 font-Jost text-xs font-semibold text-[#1A1A1A] transition-colors hover:text-[#C53030] sm:text-sm md:text-[15px]"
           >
             {product.title}
           </Link>

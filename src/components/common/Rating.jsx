@@ -28,7 +28,7 @@ const Rating = ({ value = 5, reviewCount, showCount = true, size = "sm", classNa
         ))}
       </div>
       {showCount && reviewCount !== undefined && (
-        <span className="text-xs text-[#74787C] font-normal ml-1">
+        <span className="text-xs text-[#595D62] font-normal ml-1">
           ({reviewCount})
         </span>
       )}

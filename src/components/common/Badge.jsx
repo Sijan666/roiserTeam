@@ -5,12 +5,12 @@ const Badge = ({ children, badgeText, variant = "primary", className = "" }) => 
   if (!content) return null;
 
   const variants = {
-    primary: "bg-[#E53E3E] text-white",
+    primary: "bg-[#C53030] text-white",
     new: "bg-emerald-600 text-white",
     hot: "bg-amber-500 text-white",
-    sale: "bg-[#E53E3E] text-white",
-    discount: "bg-[#E53E3E] text-white",
-    outline: "border border-[#E53E3E] text-[#E53E3E] bg-white",
+    sale: "bg-[#C53030] text-white",
+    discount: "bg-[#C53030] text-white",
+    outline: "border border-[#E53E3E] text-[#C53030] bg-white",
     neutral: "bg-gray-100 text-gray-800",
   };
 

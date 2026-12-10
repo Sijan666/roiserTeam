@@ -11,7 +11,7 @@ const CatalogStatus = ({ loading, error, onRetry }) => {
           aria-label="Loading catalog"
           className="w-10 h-10 border-4 border-[#E53E3E]/20 border-t-[#E53E3E] rounded-full animate-spin"
         />
-        <p className="text-sm text-[#74787C]">Loading products from DummyJSON...</p>
+        <p className="text-sm text-[#595D62]">Loading products from DummyJSON...</p>
       </Container>
     );
   }
@@ -21,7 +21,7 @@ const CatalogStatus = ({ loading, error, onRetry }) => {
   return (
     <Container className="py-20 text-center">
       <h2 className="text-2xl font-bold text-[#1A1A1A] mb-3">Catalog unavailable</h2>
-      <p role="alert" className="text-sm text-[#74787C] mb-6">
+      <p role="alert" className="text-sm text-[#595D62] mb-6">
         Could not load products from DummyJSON. {error.message}
       </p>
       <Button onClick={onRetry} variant="primary">

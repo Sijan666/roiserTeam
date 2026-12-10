@@ -25,11 +25,11 @@ const Button = ({
 
   const variantStyles = {
     primary:
-      "bg-[#E53E3E] text-white hover:bg-[#c93232] active:bg-[#a82525] shadow-xs",
+      "bg-[#C53030] text-white hover:bg-[#c93232] active:bg-[#a82525] shadow-xs",
     secondary:
       "bg-black text-white hover:bg-gray-800 active:bg-gray-900",
     outline:
-      "bg-transparent text-[#E53E3E] border border-[#E53E3E] hover:bg-[#E53E3E] hover:text-white",
+      "bg-transparent text-[#C53030] border border-[#E53E3E] hover:bg-[#C53030] hover:text-white",
     outlineDark:
       "bg-transparent text-[#1A1A1A] border border-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-white",
     ghost:

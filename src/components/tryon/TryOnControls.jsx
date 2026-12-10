@@ -23,7 +23,7 @@ export const TryOnHeader = ({
 }) => (
   <header className="flex items-center justify-between border-b border-white/10 px-4 py-3 sm:px-6 bg-[#181818]">
     <div className="flex items-center gap-3">
-      <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#E53E3E]/20 text-[#E53E3E]">
+      <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#C53030]/20 text-[#C53030]">
         <FaCamera className="text-lg" />
       </div>
       <div>
@@ -63,7 +63,7 @@ export const TryOnHeader = ({
         title="Mirror Camera"
         className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
           isMirrored
-            ? "border-[#E53E3E] bg-[#E53E3E]/10 text-white"
+            ? "border-[#E53E3E] bg-[#C53030]/10 text-white"
             : "border-white/20 text-white/70 hover:bg-white/10"
         }`}
       >
@@ -142,7 +142,7 @@ export const TryOnToolbar = ({
         type="button"
         onClick={onReset}
         title="Reset adjustments"
-        className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#E53E3E]/20 text-[#E53E3E] hover:bg-[#E53E3E]/30 transition"
+        className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#C53030]/20 text-[#C53030] hover:bg-[#C53030]/30 transition"
       >
         <FaRedo className="text-[10px]" />
       </button>
@@ -186,7 +186,7 @@ export const TryOnFooter = ({
         type="button"
         onClick={onSnapshot}
         disabled={isLoading || Boolean(errorMessage)}
-        className="inline-flex items-center gap-2 rounded-lg bg-[#E53E3E] px-4 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-lg transition hover:bg-[#c53030] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E53E3E] disabled:cursor-not-allowed disabled:opacity-50"
+        className="inline-flex items-center gap-2 rounded-lg bg-[#C53030] px-4 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-lg transition hover:bg-[#c53030] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E53E3E] disabled:cursor-not-allowed disabled:opacity-50"
       >
         <FaCamera />
         <span className="hidden sm:inline">Take Snapshot</span>

@@ -23,7 +23,7 @@ export const OrderTrackingModal = ({ order, onClose }) => {
         {/* Modal Header */}
         <div className="flex items-center justify-between border-b border-gray-100 pb-4">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-50 text-[#E53E3E]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-50 text-[#C53030]">
               <FiTruck className="text-xl" />
             </div>
             <div>
@@ -95,7 +95,7 @@ export const OrderTrackingModal = ({ order, onClose }) => {
 
           <div className="mt-3 flex justify-between border-t border-gray-200/80 pt-2 text-xs font-bold text-gray-900">
             <span>Total Order Amount:</span>
-            <span className="text-[#E53E3E]">{formatPrice(getOrderTotal(order))}</span>
+            <span className="text-[#C53030]">{formatPrice(getOrderTotal(order))}</span>
           </div>
         </div>
 
