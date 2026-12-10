@@ -1,61 +1,29 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
-import { fetchProductCatalog } from "../src/data/products.js";
 import { absoluteUrl } from "../src/utils/seo.js";
 
-const escapeXml = (value) =>
-  String(value).replace(/[<>&'"]/g, (character) => {
-    const entities = {
-      "<": "&lt;",
-      ">": "&gt;",
-      "&": "&amp;",
-      "'": "&apos;",
-      '"': "&quot;",
-    };
-    return entities[character];
-  });
-
-const { products, categories } = await fetchProductCatalog();
 const pages = [
-  { path: "/", priority: "1.0" },
-  { path: "/shop", priority: "0.9" },
-  { path: "/about", priority: "0.5" },
-  { path: "/faq", priority: "0.5" },
-  { path: "/contact", priority: "0.5" },
-  ...categories
-    .filter((category) => category.slug !== "all")
-    .map((category) => ({
-      path: `/shop?category=${encodeURIComponent(category.slug)}`,
-      priority: "0.7",
-      image: category.image,
-    })),
-  ...products.map((product) => ({
-    path: `/product/${product.slug}`,
-    priority: "0.8",
-    image: product.image,
-  })),
+  { path: "/", changefreq: "weekly", priority: "1.0" },
+  { path: "/shop", changefreq: "daily", priority: "0.9" },
+  { path: "/about", changefreq: "monthly", priority: "0.6" },
+  { path: "/contact", changefreq: "monthly", priority: "0.5" },
+  { path: "/faq", changefreq: "monthly", priority: "0.5" },
 ];
 
+const lastmod = new Date().toISOString().slice(0, 10);
 const urls = pages
   .map(
-    ({ path, priority, image }) => `  <url>
-    <loc>${escapeXml(absoluteUrl(path))}</loc>
-    <changefreq>weekly</changefreq>
+    ({ path, changefreq, priority }) => `  <url>
+    <loc>${absoluteUrl(path)}</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>${changefreq}</changefreq>
     <priority>${priority}</priority>
-    ${
-      image
-        ? `<image:image>
-      <image:loc>${escapeXml(image)}</image:loc>
-    </image:image>`
-        : ""
-    }
   </url>`
   )
   .join("\n");
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls}
 </urlset>
 `;

@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /account
+Disallow: /checkout
 
-Sitemap: https://roiser-team.vercel.app/sitemap.xml
+Sitemap: https://roiserecommerce.vercel.app/sitemap.xml
